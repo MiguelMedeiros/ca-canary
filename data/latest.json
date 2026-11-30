@@ -41,46 +41,44 @@
  "intermediates": 9475,
  "leaf": {
   "key": {
-   "EC": 1799,
-   "RSA": 1201
+   "EC": 1849,
+   "RSA": 1151
   },
   "n": 3000,
   "orgs": {
    "Amazon": {
-    "EC": 70,
-    "RSA": 107
+    "EC": 27,
+    "RSA": 35
    },
    "DigiCert Inc": {
-    "EC": 1,
-    "RSA": 21
+    "RSA": 14
    },
    "GoDaddy.com": {
-    "RSA": 21
+    "RSA": 13
    },
    "Google Trust Services": {
-    "EC": 414,
-    "RSA": 107
+    "EC": 383,
+    "RSA": 179
    },
    "Let's Encrypt": {
-    "EC": 1009,
-    "RSA": 904
+    "EC": 1172,
+    "RSA": 850
    },
    "SSL Corporation": {
-    "EC": 65,
-    "RSA": 2
+    "EC": 68
    },
    "Sectigo Limited": {
-    "EC": 51,
-    "RSA": 17
+    "EC": 83,
+    "RSA": 18
    },
    "ZeroSSL GmbH": {
-    "EC": 188,
-    "RSA": 12
+    "EC": 104,
+    "RSA": 26
    }
   },
   "sig": {
-   "ECDSA": 1790,
-   "RSA": 1210
+   "ECDSA": 1847,
+   "RSA": 1153
   }
  },
  "post_quantum": 0,
