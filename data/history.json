@@ -1,0 +1,21 @@
+[
+ {
+  "EC": 1801,
+  "RSA": 8610,
+  "active_EC": 1274,
+  "active_RSA": 3157,
+  "added": 0,
+  "alerts": 0,
+  "base_ec_pct": 34.0,
+  "date": "2026-11-30",
+  "leaf_EC": 1799,
+  "leaf_RSA": 1201,
+  "other": 0,
+  "removed": 0,
+  "roots": 951,
+  "switches": 0,
+  "total": 10426,
+  "win_ec_pct": 0.0,
+  "win_n": 2
+ }
+]

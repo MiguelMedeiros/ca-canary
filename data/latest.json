@@ -1,0 +1,379 @@
+{
+ "active_by_key": {
+  "EC": 1274,
+  "RSA": 3157
+ },
+ "added_since_last_run": 0,
+ "by_key": {
+  "EC": 1801,
+  "RSA": 8610
+ },
+ "by_key_detail": {
+  "EC-P256": 661,
+  "EC-P384": 1113,
+  "EC-P521": 27,
+  "RSA-1024": 82,
+  "RSA-2045": 2,
+  "RSA-2046": 3,
+  "RSA-2047": 7,
+  "RSA-2048": 5146,
+  "RSA-3072": 466,
+  "RSA-4096": 2902
+ },
+ "by_sig": {
+  "RSA-PSS": 7,
+  "ecdsa-SHA256": 151,
+  "ecdsa-SHA384": 1384,
+  "ecdsa-SHA512": 32,
+  "md2RSA": 11,
+  "md5RSA": 40,
+  "sha1RSA": 2152,
+  "sha256RSA": 4856,
+  "sha384RSA": 1475,
+  "sha512RSA": 303
+ },
+ "by_sig_family": {
+  "ECDSA": 1567,
+  "RSA": 8844
+ },
+ "date": "2026-11-30",
+ "exotic": {},
+ "intermediates": 9475,
+ "leaf": {
+  "key": {
+   "EC": 1799,
+   "RSA": 1201
+  },
+  "n": 3000,
+  "orgs": {
+   "Amazon": {
+    "EC": 70,
+    "RSA": 107
+   },
+   "DigiCert Inc": {
+    "EC": 1,
+    "RSA": 21
+   },
+   "GoDaddy.com": {
+    "RSA": 21
+   },
+   "Google Trust Services": {
+    "EC": 414,
+    "RSA": 107
+   },
+   "Let's Encrypt": {
+    "EC": 1009,
+    "RSA": 904
+   },
+   "SSL Corporation": {
+    "EC": 65,
+    "RSA": 2
+   },
+   "Sectigo Limited": {
+    "EC": 51,
+    "RSA": 17
+   },
+   "ZeroSSL GmbH": {
+    "EC": 188,
+    "RSA": 12
+   }
+  },
+  "sig": {
+   "ECDSA": 1790,
+   "RSA": 1210
+  }
+ },
+ "post_quantum": 0,
+ "recent_alerts": [],
+ "removed_since_last_run": 0,
+ "roots": 951,
+ "source": {
+  "ccadb_ok": true,
+  "crtsh_ok": true,
+  "fail_count": 0,
+  "last_ok": "2026-11-30",
+  "no_pem": 15
+ },
+ "status": "quiet",
+ "thresholds": {
+  "baseline_days": 90,
+  "cooldown_days": 7,
+  "dominant_lookback_days": 1095,
+  "fail_alert_after": 3,
+  "leaf_sample_size": 3000,
+  "min_baseline_certs": 30,
+  "min_owner_history": 3,
+  "min_shift_owners": 4,
+  "min_shift_z": 3.0,
+  "min_window_certs": 10,
+  "owner_switch_n": 5,
+  "share_shift_pp": 20.0,
+  "window_days": 7
+ },
+ "top_owners_90d": [
+  {
+   "keys": {
+    "EC": 20,
+    "RSA": 11
+   },
+   "owner": "Amazon Trust Services"
+  },
+  {
+   "keys": {
+    "EC": 9,
+    "RSA": 15
+   },
+   "owner": "GlobalSign nv-sa"
+  },
+  {
+   "keys": {
+    "EC": 4,
+    "RSA": 9
+   },
+   "owner": "BEIJING CERTIFICATE AUTHORITY Co., Ltd."
+  },
+  {
+   "keys": {
+    "EC": 7,
+    "RSA": 5
+   },
+   "owner": "DigiCert"
+  },
+  {
+   "keys": {
+    "RSA": 12
+   },
+   "owner": "Asseco Data Systems S.A."
+  },
+  {
+   "keys": {
+    "RSA": 11
+   },
+   "owner": "Taiwan-CA Inc. (TWCA)"
+  },
+  {
+   "keys": {
+    "EC": 3,
+    "RSA": 8
+   },
+   "owner": "Sectigo"
+  },
+  {
+   "keys": {
+    "EC": 2,
+    "RSA": 4
+   },
+   "owner": "NAVER Cloud Trust Services"
+  }
+ ],
+ "total": 10426,
+ "window": {
+  "baseline": {
+   "EC": 54,
+   "RSA": 105
+  },
+  "baseline_days": 90,
+  "baseline_ec_pct": 34.0,
+  "days": 7,
+  "new": {
+   "RSA": 2
+  },
+  "new_ec_pct": 0.0,
+  "owner_switches": [],
+  "share_shifts": []
+ },
+ "years": [
+  {
+   "EC": 0,
+   "RSA": 1,
+   "other": 0,
+   "year": 1995
+  },
+  {
+   "EC": 0,
+   "RSA": 20,
+   "other": 0,
+   "year": 1996
+  },
+  {
+   "EC": 0,
+   "RSA": 5,
+   "other": 0,
+   "year": 1997
+  },
+  {
+   "EC": 0,
+   "RSA": 28,
+   "other": 0,
+   "year": 1998
+  },
+  {
+   "EC": 0,
+   "RSA": 49,
+   "other": 0,
+   "year": 1999
+  },
+  {
+   "EC": 4,
+   "RSA": 14,
+   "other": 0,
+   "year": 2000
+  },
+  {
+   "EC": 0,
+   "RSA": 20,
+   "other": 0,
+   "year": 2001
+  },
+  {
+   "EC": 0,
+   "RSA": 24,
+   "other": 0,
+   "year": 2002
+  },
+  {
+   "EC": 0,
+   "RSA": 27,
+   "other": 0,
+   "year": 2003
+  },
+  {
+   "EC": 1,
+   "RSA": 44,
+   "other": 0,
+   "year": 2004
+  },
+  {
+   "EC": 0,
+   "RSA": 67,
+   "other": 0,
+   "year": 2005
+  },
+  {
+   "EC": 0,
+   "RSA": 138,
+   "other": 0,
+   "year": 2006
+  },
+  {
+   "EC": 4,
+   "RSA": 340,
+   "other": 0,
+   "year": 2007
+  },
+  {
+   "EC": 1,
+   "RSA": 234,
+   "other": 0,
+   "year": 2008
+  },
+  {
+   "EC": 0,
+   "RSA": 334,
+   "other": 0,
+   "year": 2009
+  },
+  {
+   "EC": 3,
+   "RSA": 367,
+   "other": 0,
+   "year": 2010
+  },
+  {
+   "EC": 2,
+   "RSA": 364,
+   "other": 0,
+   "year": 2011
+  },
+  {
+   "EC": 11,
+   "RSA": 311,
+   "other": 0,
+   "year": 2012
+  },
+  {
+   "EC": 9,
+   "RSA": 318,
+   "other": 0,
+   "year": 2013
+  },
+  {
+   "EC": 28,
+   "RSA": 926,
+   "other": 0,
+   "year": 2014
+  },
+  {
+   "EC": 30,
+   "RSA": 529,
+   "other": 0,
+   "year": 2015
+  },
+  {
+   "EC": 33,
+   "RSA": 390,
+   "other": 0,
+   "year": 2016
+  },
+  {
+   "EC": 81,
+   "RSA": 352,
+   "other": 0,
+   "year": 2017
+  },
+  {
+   "EC": 105,
+   "RSA": 329,
+   "other": 0,
+   "year": 2018
+  },
+  {
+   "EC": 129,
+   "RSA": 437,
+   "other": 0,
+   "year": 2019
+  },
+  {
+   "EC": 158,
+   "RSA": 585,
+   "other": 0,
+   "year": 2020
+  },
+  {
+   "EC": 145,
+   "RSA": 369,
+   "other": 0,
+   "year": 2021
+  },
+  {
+   "EC": 172,
+   "RSA": 332,
+   "other": 0,
+   "year": 2022
+  },
+  {
+   "EC": 171,
+   "RSA": 385,
+   "other": 0,
+   "year": 2023
+  },
+  {
+   "EC": 208,
+   "RSA": 410,
+   "other": 0,
+   "year": 2024
+  },
+  {
+   "EC": 276,
+   "RSA": 485,
+   "other": 0,
+   "year": 2025
+  },
+  {
+   "EC": 230,
+   "RSA": 375,
+   "other": 0,
+   "year": 2026
+  }
+ ]
+}
