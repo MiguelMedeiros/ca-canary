@@ -76,7 +76,7 @@
   // ---------------------------------------------------------------- per-year bars
   function renderYears(L) {
     const ys = L.years.filter((y) => y.year >= 2000);
-    const W = Math.max(300, Math.round($("years").clientWidth) || 760), H = W < 600 ? 240 : 300, m = { l: 40, r: 6, t: 22, b: 26 };
+    const W = Math.max(300, Math.round($("years").clientWidth) || 760), H = W < 600 ? 240 : 300, m = { l: 40, r: 16, t: 22, b: 26 };
     const max = Math.max(...ys.map((y) => y.RSA + y.EC + y.other));
     const step = Math.pow(10, Math.floor(Math.log10(max))) / (max / Math.pow(10, Math.floor(Math.log10(max))) > 5 ? 1 : 2);
     const top = Math.ceil(max / step) * step;
