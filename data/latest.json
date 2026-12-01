@@ -36,7 +36,7 @@
   "ECDSA": 1567,
   "RSA": 8844
  },
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "exotic": {},
  "intermediates": 9475,
  "leaf": {
@@ -89,7 +89,7 @@
   "ccadb_ok": true,
   "crtsh_ok": true,
   "fail_count": 0,
-  "last_ok": "2026-11-30",
+  "last_ok": "2026-12-01",
   "no_pem": 15
  },
  "status": "quiet",
@@ -111,8 +111,8 @@
  "top_owners_90d": [
   {
    "keys": {
-    "EC": 20,
-    "RSA": 11
+    "EC": 18,
+    "RSA": 9
    },
    "owner": "Amazon Trust Services"
   },
@@ -168,15 +168,13 @@
  "window": {
   "baseline": {
    "EC": 54,
-   "RSA": 105
+   "RSA": 101
   },
   "baseline_days": 90,
-  "baseline_ec_pct": 34.0,
+  "baseline_ec_pct": 34.8,
   "days": 7,
-  "new": {
-   "RSA": 2
-  },
-  "new_ec_pct": 0.0,
+  "new": {},
+  "new_ec_pct": null,
   "owner_switches": [],
   "share_shifts": []
  },
