@@ -36,49 +36,51 @@
   "ECDSA": 1567,
   "RSA": 8844
  },
- "date": "2026-12-01",
+ "date": "2026-12-03",
  "exotic": {},
  "intermediates": 9475,
  "leaf": {
   "key": {
-   "EC": 1849,
-   "RSA": 1151
+   "EC": 1799,
+   "RSA": 1201
   },
   "n": 3000,
   "orgs": {
    "Amazon": {
-    "EC": 27,
-    "RSA": 35
+    "EC": 70,
+    "RSA": 107
    },
    "DigiCert Inc": {
-    "RSA": 14
+    "EC": 1,
+    "RSA": 21
    },
    "GoDaddy.com": {
-    "RSA": 13
+    "RSA": 21
    },
    "Google Trust Services": {
-    "EC": 383,
-    "RSA": 179
+    "EC": 414,
+    "RSA": 107
    },
    "Let's Encrypt": {
-    "EC": 1172,
-    "RSA": 850
+    "EC": 1009,
+    "RSA": 904
    },
    "SSL Corporation": {
-    "EC": 68
+    "EC": 65,
+    "RSA": 2
    },
    "Sectigo Limited": {
-    "EC": 83,
-    "RSA": 18
+    "EC": 51,
+    "RSA": 17
    },
    "ZeroSSL GmbH": {
-    "EC": 104,
-    "RSA": 26
+    "EC": 188,
+    "RSA": 12
    }
   },
   "sig": {
-   "ECDSA": 1847,
-   "RSA": 1153
+   "ECDSA": 1790,
+   "RSA": 1210
   }
  },
  "post_quantum": 0,
@@ -89,7 +91,7 @@
   "ccadb_ok": true,
   "crtsh_ok": true,
   "fail_count": 0,
-  "last_ok": "2026-12-01",
+  "last_ok": "2026-12-03",
   "no_pem": 15
  },
  "status": "quiet",
