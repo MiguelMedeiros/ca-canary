@@ -115,12 +115,21 @@ def classify_oid(oid, table):
             return ("PQ", PQ_NAMES[n])
         if 32 <= n <= 47:
             return ("PQ", "HashML/SLH-DSA(" + oid + ")")
+        if n >= 48:
+            return ("PQ", "FN-DSA/NIST-PQ(" + oid + ")")
     if oid.startswith("2.16.840.1.101.3.4.4."):
         return ("PQ", "ML-KEM(" + oid + ")")
+    if oid in ("1.3.6.1.4.1.44363.47.0", "1.3.6.1.4.1.44363.47.5"):
+        return ("PQ", "MTC-proof")
+    if oid.startswith("1.3.6.1.4.1.44363.47."):
+        return ("PQ", "MTC(" + oid + ")")
     if oid.startswith("1.3.6.1.5.5.7.6.") and oid.count(".") == 8:
         try:
-            if 37 <= int(oid.rsplit(".", 1)[1]) <= 70:
+            arc_n = int(oid.rsplit(".", 1)[1])
+            if 37 <= arc_n <= 70:
                 return ("PQ", "composite-ML-DSA(" + oid + ")")
+            if arc_n >= 71:
+                return ("PQ", "PKIX-PQ/MTC(" + oid + ")")
         except ValueError:
             pass
     for pfx, nm in (("2.16.840.1.114027.80.", "composite-draft"), ("1.3.6.1.4.1.2.267.", "Dilithium-draft"),
@@ -189,6 +198,8 @@ def parse_cert(der):
         kd = "EC-" + CURVES.get(coid, coid)
     so = _children(der, sigalg[1], sigalg[2])[0]
     sf, sd = classify_oid(_oid(der[so[1]:so[2]]), SIG_OIDS)
+    if b"\x06\x0a\x2b\x06\x01\x04\x01\x82\xda\x4b\x2f\x02" in der[tbs[1]:tbs[2]] and sf != "PQ":
+        sf, sd = "PQ", "MTC-CA/" + sd
     return {"kf": kf, "kd": kd, "sf": sf, "sd": sd}
 
 
@@ -690,6 +701,10 @@ def fake_pem(kind, serial):
         alg = _der(0x30, _oid_der("1.2.840.10045.2.1") + _oid_der("1.3.132.0.34"))
         key = b"\x04" + b"\x22" * 96
         sig = _der(0x30, _oid_der("1.2.840.10045.4.3.3"))
+    elif kind == "MTC":
+        alg = _der(0x30, _oid_der("2.16.840.1.101.3.4.3.17"))
+        key = b"\x55" * 1312
+        sig = _der(0x30, _oid_der("1.3.6.1.4.1.44363.47.0"))
     else:  # ML-DSA-65
         alg = _der(0x30, _oid_der("2.16.840.1.101.3.4.3.18"))
         key = b"\x33" * 1952
@@ -780,7 +795,7 @@ def selftest():
     shutil.rmtree(d_intra, ignore_errors=True)
     # parser sanity on the synthetic DERs
     for k, want in (("RSA", ("RSA", "RSA-2048", "RSA", "sha256RSA")), ("EC", ("EC", "EC-P384", "ECDSA", "ecdsa-SHA384")),
-                    ("MLDSA", ("PQ", "ML-DSA-65", "PQ", "ML-DSA-65"))):
+                    ("MLDSA", ("PQ", "ML-DSA-65", "PQ", "ML-DSA-65")), ("MTC", ("PQ", "ML-DSA-44", "PQ", "MTC-proof"))):
         got = parse_cert(pem_to_der(fake_pem(k, 1)))
         ok = tuple(got[x] for x in ("kf", "kd", "sf", "sd")) == want
         oks.append(ok)

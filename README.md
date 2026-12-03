@@ -13,7 +13,7 @@ Every HTTPS connection trusts a chain of CA certificates, and practically all of
 
 ## What it watches
 
-- **[CCADB](https://www.ccadb.org/resources)** (the Common CA Database used by Mozilla, Microsoft, Google and Apple): every disclosed root and intermediate CA certificate. The key and signature algorithm of each one is parsed from its DER (SubjectPublicKeyInfo and signatureAlgorithm OIDs: RSA, RSA-PSS, ECDSA curves, Ed25519/Ed448, ML-DSA, SLH-DSA, ML-KEM, composite, GOST, SM2…). PEMs are only downloaded for fingerprints not parsed before.
+- **[CCADB](https://www.ccadb.org/resources)** (the Common CA Database used by Mozilla, Microsoft, Google and Apple): every disclosed root and intermediate CA certificate. The key and signature algorithm of each one is parsed from its DER (SubjectPublicKeyInfo and signatureAlgorithm OIDs: RSA, RSA-PSS, ECDSA curves, Ed25519/Ed448, ML-DSA, SLH-DSA, FN-DSA, Merkle Tree Certificates / MTC, ML-KEM, composite, GOST, SM2…). PEMs are only downloaded for fingerprints not parsed before.
 - **[crt.sh](https://crt.sh/)** (Certificate Transparency): a sample of the 3,000 most recent logged certificates via its public Postgres, to see what is being issued right now. Optional: if it is down, nothing fails.
 - **Live TLS 1.3 & post-quantum radar**: direct TLS 1.3 handshakes against 16 major cloud, AI, browser, CA and government endpoints (`Cloudflare`, `Google`, `Apple`, `Microsoft`, `Amazon AWS`, `OpenAI`, `Anthropic`, `Oracle`, `Fastly`, `GitHub`, `Signal`, `Let's Encrypt`, `DigiCert`, `Sectigo`, `NIST`, `CISA`), tracking negotiated hybrid post-quantum key exchange (`X25519MLKEM768`) alongside live leaf X.509 certificate keys.
 
