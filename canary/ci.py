@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the CA canary (watch.py) against state kept in the repo and export JSON for the site.
 
-    python3 canary/ci.py              daily run + export
+    python3 canary/ci.py              live run + export (every 10 minutes)
     python3 canary/ci.py --export     export only (no network)
 
 Repo layout:
@@ -9,17 +9,21 @@ Repo layout:
     data/state/algo_cache.json.gz  fingerprint -> parsed algorithm (so PEMs are never re-downloaded)
     data/state/status.json         failure counter, cooldowns, PEM misses
     data/snapshots/YYYY-MM-DD.json daily snapshot written by watch.py (last 120 kept)
-    data/latest.json               everything the site shows
-    data/history.json              one compact row per day (never pruned)
+    data/latest.json               everything the site shows (with live checked_at + TLS PQ radar)
+    data/history.json              one compact row per UTC day (never pruned)
     data/alerts.json               every alert ever fired
-Stdlib only. watch.py is used unchanged.
+Stdlib only.
 """
 import collections
+import concurrent.futures
 import datetime as dt
 import gzip
 import json
 import os
 import shutil
+import socket
+import ssl
+import struct
 import sys
 import tempfile
 
@@ -32,6 +36,7 @@ DATA = os.path.join(ROOT, "data")
 STATE = os.path.join(DATA, "state")
 SNAPS = os.path.join(DATA, "snapshots")
 GZ = ("seen.json", "algo_cache.json")
+CADENCE_MINUTES = 10
 
 RULE_TITLES = {
     "a": "New CA certificate with an algorithm outside RSA/ECC",
@@ -39,6 +44,173 @@ RULE_TITLES = {
     "c": "RSA/ECC share of new CA certificates jumped",
     "d": "Data source failing",
 }
+
+RADAR_ENDPOINTS = [
+    ("Cloudflare", "cloudflare.com"),
+    ("Google", "www.google.com"),
+    ("Apple", "www.apple.com"),
+    ("Microsoft", "www.microsoft.com"),
+    ("Amazon AWS", "aws.amazon.com"),
+    ("OpenAI", "api.openai.com"),
+    ("Anthropic", "api.anthropic.com"),
+    ("Oracle", "www.oracle.com"),
+    ("Fastly", "www.fastly.com"),
+    ("GitHub", "github.com"),
+    ("Signal", "signal.org"),
+    ("Let's Encrypt", "letsencrypt.org"),
+    ("DigiCert", "www.digicert.com"),
+    ("Sectigo", "www.sectigo.com"),
+    ("NIST", "www.nist.gov"),
+    ("CISA", "www.cisa.gov"),
+]
+
+TLS_GROUPS = {
+    0x11EC: ("PQ", "X25519MLKEM768"),
+    0x11EB: ("PQ", "SecP256r1MLKEM768"),
+    0x11ED: ("PQ", "X448MLKEM1024"),
+    0x6399: ("PQ", "X25519Kyber768"),
+    0x0200: ("PQ", "MLKEM512"),
+    0x0201: ("PQ", "MLKEM768"),
+    0x0202: ("PQ", "MLKEM1024"),
+    0x001D: ("EC", "X25519"),
+    0x0017: ("EC", "P-256"),
+    0x0018: ("EC", "P-384"),
+    0x0019: ("EC", "P-521"),
+    0x001E: ("EC", "X448"),
+}
+
+
+def _tls_ext(etype, body):
+    return struct.pack("!HH", etype, len(body)) + body
+
+
+def _build_client_hello(host):
+    hn = host.encode("idna")
+    sni = _tls_ext(0x0000, struct.pack("!H", len(hn) + 3) + b"\x00" + struct.pack("!H", len(hn)) + hn)
+    vers = _tls_ext(0x002B, b"\x02\x03\x04")
+    psk_modes = _tls_ext(0x002D, b"\x01\x01")
+    sigs = _tls_ext(0x000D, struct.pack("!H", 14) + b"\x04\x03\x05\x03\x08\x04\x08\x05\x08\x07\x09\x05\x09\x06")
+    gl = [0x11EC, 0x11EB, 0x0201, 0x001D, 0x0017, 0x0018]
+    grps = _tls_ext(0x000A, struct.pack("!H" + "H" * len(gl), 2 * len(gl), *gl))
+    x_pub = b"\x09" + b"\x00" * 31
+    ks_b = struct.pack("!HH", 0x11EC, 1216) + (b"\x00" * 1184) + x_pub + struct.pack("!HH", 0x001D, 32) + x_pub
+    ks = _tls_ext(0x0033, struct.pack("!H", len(ks_b)) + ks_b)
+    exts = sni + vers + psk_modes + sigs + grps + ks
+    ciph = b"\x13\x01\x13\x02\x13\x03"
+    body = (
+        b"\x03\x03" + os.urandom(32) + b"\x20" + os.urandom(32)
+        + struct.pack("!H", len(ciph)) + ciph + b"\x01\x00" + struct.pack("!H", len(exts)) + exts
+    )
+    hs = b"\x01" + len(body).to_bytes(3, "big") + body
+    return b"\x16\x03\x01" + struct.pack("!H", len(hs)) + hs
+
+
+def _parse_server_group(buf):
+    i = 0
+    while i + 5 <= len(buf):
+        rt, _, rl = struct.unpack("!BHH", buf[i:i + 5])
+        if i + 5 + rl > len(buf):
+            break
+        rec = buf[i + 5:i + 5 + rl]
+        i += 5 + rl
+        if rt == 0x16 and len(rec) >= 40 and rec[0] == 0x02:
+            p = 38
+            p += 1 + rec[p] + 3
+            if p + 2 > len(rec):
+                return None
+            end = p + 2 + struct.unpack("!H", rec[p:p + 2])[0]
+            p += 2
+            while p + 4 <= end and p + 4 <= len(rec):
+                et, el = struct.unpack("!HH", rec[p:p + 4])
+                eb = rec[p + 4:p + 4 + el]
+                p += 4 + el
+                if et == 0x0033 and len(eb) >= 2:
+                    gid = struct.unpack("!H", eb[:2])[0]
+                    return TLS_GROUPS.get(gid, ("OTHER", "0x%04x" % gid))
+    return None
+
+
+def _parse_issuer_org(der):
+    try:
+        _, cs, ce = watch._tlv(der, 0)
+        tbs = watch._children(der, cs, ce)[0]
+        tk = watch._children(der, tbs[1], tbs[2])
+        if tk[0][0] == 0xA0:
+            tk = tk[1:]
+        issuer = tk[2]
+        cn = None
+        for _, rs, re_ in watch._children(der, issuer[1], issuer[2]):
+            for _, as_, ae in watch._children(der, rs, re_):
+                ak = watch._children(der, as_, ae)
+                if len(ak) >= 2 and ak[0][0] == 0x06:
+                    oid = watch._oid(der[ak[0][1]:ak[0][2]])
+                    val = der[ak[1][1]:ak[1][2]].decode("utf-8", "replace")
+                    if oid == "2.5.4.10":
+                        return val
+                    if oid == "2.5.4.3":
+                        cn = val
+        return cn or "?"
+    except Exception:
+        return "?"
+
+
+def _probe_endpoint(item):
+    label, host = item
+    kex_fam, kex = None, None
+    try:
+        with socket.create_connection((host, 443), timeout=6) as s:
+            s.settimeout(5)
+            s.sendall(_build_client_hello(host))
+            buf = b""
+            while len(buf) < 8192:
+                chunk = s.recv(4096)
+                if not chunk:
+                    break
+                buf += chunk
+                g = _parse_server_group(buf)
+                if g:
+                    kex_fam, kex = g
+                    break
+    except Exception:
+        pass
+    try:
+        ctx = ssl.create_default_context()
+        with socket.create_connection((host, 443), timeout=6) as raw:
+            raw.settimeout(5)
+            with ctx.wrap_socket(raw, server_hostname=host) as ss:
+                der = ss.getpeercert(binary_form=True)
+        cert = watch.parse_cert(der)
+        return {
+            "name": label,
+            "host": host,
+            "ok": True,
+            "kex_family": kex_fam or "?",
+            "kex": kex or "?",
+            "cert_kf": cert["kf"],
+            "cert_key": cert["kd"],
+            "cert_sig": cert["sd"],
+            "issuer": _parse_issuer_org(der),
+        }
+    except Exception:
+        return {"name": label, "host": host, "ok": False}
+
+
+def probe_tls_radar(checked_at):
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+        items = list(ex.map(_probe_endpoint, RADAR_ENDPOINTS))
+    ok_items = [x for x in items if x.get("ok")]
+    kex_by_group = collections.Counter(x["kex"] for x in ok_items if x.get("kex") != "?")
+    cert_by_key = collections.Counter(x["cert_kf"] for x in ok_items)
+    return {
+        "checked_at": checked_at,
+        "total": len(items),
+        "ok": len(ok_items),
+        "kex_pq": sum(1 for x in ok_items if x.get("kex_family") == "PQ"),
+        "cert_pq": sum(1 for x in ok_items if x.get("cert_kf") == "PQ"),
+        "kex_by_group": dict(kex_by_group),
+        "cert_by_key": dict(cert_by_key),
+        "endpoints": items,
+    }
 
 
 def _read(path, default):
@@ -128,7 +300,7 @@ def pct(c, k):
     return round(100.0 * c.get(k, 0) / t, 1) if t else None
 
 
-def export(tmp, new_alerts):
+def export(tmp, new_alerts, checked_at=None, radar=None):
     snaps = sorted(f for f in os.listdir(os.path.join(tmp, "snapshots")) if f.endswith(".json"))
     if not snaps:
         print("no snapshot yet", file=sys.stderr)
@@ -136,7 +308,10 @@ def export(tmp, new_alerts):
     snap = _read(os.path.join(tmp, "snapshots", snaps[-1]), {})
     seen = _read(os.path.join(tmp, "seen.json"), {})
     status = _read(os.path.join(tmp, "status.json"), {})
+    prev_latest = _read(os.path.join(DATA, "latest.json"), {})
     today = snap["date"]
+    effective_checked_at = checked_at or prev_latest.get("checked_at")
+    effective_radar = radar if radar is not None else prev_latest.get("tls_radar")
 
     # alerts log
     p_alerts = os.path.join(DATA, "alerts.json")
@@ -171,8 +346,11 @@ def export(tmp, new_alerts):
 
     recent = [a for a in alerts if (t - dt.date.fromisoformat(a["date"])).days < watch.WINDOW_DAYS]
     leaf = snap.get("leaf")
+    src_stats = snap.get("source_stats", {})
     latest = {
         "date": today,
+        "checked_at": effective_checked_at,
+        "cadence_minutes": CADENCE_MINUTES,
         "status": "alert" if recent else "quiet",
         "recent_alerts": recent,
         "total": snap["total"], "roots": snap["roots"], "intermediates": snap["total"] - snap["roots"],
@@ -181,8 +359,12 @@ def export(tmp, new_alerts):
         "by_sig_family": dict(sig_f),
         "by_sig": dict(collections.Counter(snap["by_sig"]).most_common(10)),
         "post_quantum": pq, "exotic": dict(exotic.most_common(10)),
-        "added_since_last_run": len(snap.get("added", [])), "removed_since_last_run": len(snap.get("removed", [])),
+        "added_since_last_run": len(snap.get("added", [])),
+        "removed_since_last_run": len(snap.get("removed", [])),
+        "added_last_run": len(snap.get("added_run", snap.get("added", []))),
+        "removed_last_run": len(snap.get("removed_run", snap.get("removed", []))),
         "leaf": leaf,
+        "tls_radar": effective_radar,
         "years": years,
         "window": {
             "days": watch.WINDOW_DAYS, "baseline_days": watch.BASELINE_DAYS,
@@ -193,9 +375,14 @@ def export(tmp, new_alerts):
                               "owners": no} for f, pw, pb, nw, nb, z, no in shifts],
         },
         "top_owners_90d": [{"owner": o, "keys": dict(c)} for o, c in top90],
-        "source": {"ccadb_ok": status.get("fail_count", 0) == 0, "fail_count": status.get("fail_count", 0),
-                   "last_ok": status.get("last_ok"), "crtsh_ok": bool(leaf),
-                   "no_pem": snap.get("source_stats", {}).get("no_pem")},
+        "source": {
+            "ccadb_ok": status.get("fail_count", 0) == 0,
+            "fail_count": status.get("fail_count", 0),
+            "last_ok": status.get("last_ok"),
+            "crtsh_ok": bool(leaf),
+            "crtsh_cached": bool(src_stats.get("leaf_cached")),
+            "no_pem": src_stats.get("no_pem"),
+        },
         "thresholds": {
             "owner_switch_n": watch.OWNER_SWITCH_N, "window_days": watch.WINDOW_DAYS,
             "baseline_days": watch.BASELINE_DAYS, "share_shift_pp": watch.SHARE_SHIFT_PP,
@@ -208,22 +395,31 @@ def export(tmp, new_alerts):
     }
     _write(os.path.join(DATA, "latest.json"), latest, pretty=True)
 
-    # history: one row per day, merged with previous history (snapshots are pruned, history is not)
+    # history: strictly one row per UTC day, merged in-place (preserving past window fields)
     p_hist = os.path.join(DATA, "history.json")
     hist = {h["date"]: h for h in _read(p_hist, [])}
     for f in snaps:
         s = _read(os.path.join(tmp, "snapshots", f), {})
+        d = s["date"]
+        prev = hist.get(d, {})
         lf = (s.get("leaf") or {}).get("key", {})
         bk, ak = s.get("by_key", {}), s.get("active_by_key", {})
-        hist[s["date"]] = {
-            "date": s["date"], "total": s["total"], "roots": s["roots"],
-            "RSA": bk.get("RSA", 0), "EC": bk.get("EC", 0), "other": sum(v for k, v in bk.items() if k not in ("RSA", "EC")),
+        row = dict(prev)
+        row.update({
+            "date": d, "total": s["total"], "roots": s["roots"],
+            "RSA": bk.get("RSA", 0), "EC": bk.get("EC", 0),
+            "other": sum(v for k, v in bk.items() if k not in ("RSA", "EC")),
             "active_RSA": ak.get("RSA", 0), "active_EC": ak.get("EC", 0),
-            "leaf_RSA": lf.get("RSA"), "leaf_EC": lf.get("EC"),
+            "leaf_RSA": lf.get("RSA", prev.get("leaf_RSA")),
+            "leaf_EC": lf.get("EC", prev.get("leaf_EC")),
             "added": len(s.get("added", [])), "removed": len(s.get("removed", [])),
-            "alerts": sum(1 for a in alerts if a["date"] == s["date"]),
-        }
+            "alerts": sum(1 for a in alerts if a["date"] == d),
+        })
+        hist[d] = row
     hist[today].update(win_n=sum(win.values()), win_ec_pct=pct(win, "EC"), base_ec_pct=pct(base, "EC"), switches=len(sw))
+    if effective_radar and effective_radar.get("ok"):
+        hist[today].update(tls_kex_pq=effective_radar["kex_pq"], tls_cert_pq=effective_radar["cert_pq"],
+                           tls_total=effective_radar["ok"])
     _write(p_hist, [hist[d] for d in sorted(hist)], pretty=True)
 
 
@@ -232,17 +428,22 @@ def main():
     try:
         unpack(tmp)
         new_alerts = []
+        checked_at = None
+        radar = None
         if "--export" not in sys.argv:
-            today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+            now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+            today = now.date().isoformat()
+            checked_at = now.isoformat().replace("+00:00", "Z")
             lines = watch.run(tmp, today)
             if lines:
                 print("\n".join(lines))
             new_alerts = parse_alerts(lines, today)
+            radar = probe_tls_radar(checked_at)
             pack(tmp)
             log = os.path.join(tmp, "log.txt")
             if os.path.exists(log):
                 print(open(log).read().strip().splitlines()[-1])
-        export(tmp, new_alerts)
+        export(tmp, new_alerts, checked_at=checked_at, radar=radar)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

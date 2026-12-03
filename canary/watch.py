@@ -49,7 +49,7 @@ MIN_SHIFT_OWNERS = 4          # rule (c): growing family must come from >= this 
 # with the z + owners gates: 8 days (~3 episodes). Rule (b) with N=5: 0 days.
 MIN_OWNER_HISTORY = 3         # rule (b): owner needs >= this many prior certs
 DOMINANT_LOOKBACK_DAYS = 1095 # rule (b): "previous dominant" = last 3 years before window
-FAIL_ALERT_AFTER = 3          # rule (d): consecutive source failures
+FAIL_ALERT_AFTER = 6          # rule (d): consecutive source failures (~1h at 10m cadence)
 COOLDOWN_DAYS = 7             # re-alert suppression for (b)/(c) unless it gets worse
 LEAF_SAMPLE = True            # crt.sh leaf sample (needs psql; failures are silent)
 LEAF_SAMPLE_SIZE = 3000
@@ -61,7 +61,7 @@ STATE_DIR = os.path.expanduser(os.environ.get("CA_ALGO_WATCH_STATE", "~/.local/s
 CCADB = "https://ccadb.my.salesforce-sites.com/ccadb/"
 URL_RECORDS = CCADB + "AllCertificateRecordsCSVFormatV5"
 URL_PEM = CCADB + "AllCertificatePEMsCSVFormat?"
-UA = "ca-algo-watch/1.0 (personal canary; 1 req/day)"
+UA = "ca-algo-watch/1.1 (+https://miguelmedeiros.github.io/ca-canary/)"
 CLASSIC = ("RSA", "EC")
 
 # ----------------------------------------------------------------- OIDs
@@ -513,7 +513,7 @@ def run(state, today, rec_fetch=fetch_records, pem_fetch=fetch_pems, leaf_fetch=
         _save(p_status, status)
         _log(state, "FAIL #%d %s" % (status["fail_count"], str(e)[:200]))
         n = status["fail_count"]
-        if n == FAIL_ALERT_AFTER or (n > FAIL_ALERT_AFTER and (n - FAIL_ALERT_AFTER) % 7 == 0):
+        if n == FAIL_ALERT_AFTER or (n > FAIL_ALERT_AFTER and (n - FAIL_ALERT_AFTER) % 36 == 0):
             return ["Canario CA: a fonte CCADB falhou %d execucoes seguidas (ultimo erro: %s) - vigilancia cega."
                     % (n, str(e)[:90])]
         return []
@@ -541,12 +541,15 @@ def run(state, today, rec_fetch=fetch_records, pem_fetch=fetch_pems, leaf_fetch=
             s.pop("gone")
     no_algo = sum(1 for fp in current if fp not in cache)
 
-    leaf = None
+    fresh_leaf = None
     if LEAF_SAMPLE and leaf_fetch:
         try:
-            leaf = leaf_fetch()
+            fresh_leaf = leaf_fetch()
         except Exception as e:
             _log(state, "leaf sample skipped: %s" % str(e)[:160])
+
+    prev_snap = _load(os.path.join(state, "snapshots", today + ".json"), {})
+    leaf = fresh_leaf or prev_snap.get("leaf")
 
     out = []
     if baseline:
@@ -556,18 +559,22 @@ def run(state, today, rec_fetch=fetch_records, pem_fetch=fetch_pems, leaf_fetch=
         status["leaf_algs"] = sorted((leaf or {}).get("key", {}).keys())
     else:
         out = check_rules(seen, new_fps, today, status)
-        if leaf:
+        if fresh_leaf:
             known = set(status.get("leaf_algs", []))
-            odd = [k for k in leaf["key"] if k not in ("RSA", "EC") and k not in known]
+            odd = [k for k in fresh_leaf["key"] if k not in ("RSA", "EC") and k not in known]
             if odd:
                 out.append("(a) amostra CT de folhas (crt.sh, %d certs) tem chave nova: %s"
-                           % (leaf["n"], ", ".join("%s=%d" % (k, leaf["key"][k]) for k in odd)))
-            status["leaf_algs"] = sorted(known | set(leaf["key"]))
+                           % (fresh_leaf["n"], ", ".join("%s=%d" % (k, fresh_leaf["key"][k]) for k in odd)))
+            status["leaf_algs"] = sorted(known | set(fresh_leaf["key"]))
         _log(state, "run %s: %d certs, +%d novos, -%d removidos, %d sem PEM, alertas=%d"
              % (today, len(rows), len(new_fps), len(removed), no_algo, len(out)))
-    snap = build_snapshot(rows, cache, today, [] if baseline else new_fps, removed, leaf)
+    day_added = [] if baseline else sorted((set(prev_snap.get("added", [])) | set(new_fps)) - set(removed))
+    day_removed = sorted((set(prev_snap.get("removed", [])) | set(removed)) - set(current))
+    snap = build_snapshot(rows, cache, today, day_added, day_removed, leaf)
+    snap["added_run"] = [] if baseline else sorted(new_fps)
+    snap["removed_run"] = sorted(removed)
     snap["source_stats"] = dict(fetch_records.stats, pem_bytes=fetch_pems.bytes, wire_bytes=http_get.wire,
-                                no_pem=no_algo, leaf_ok=bool(leaf))
+                                no_pem=no_algo, leaf_ok=bool(fresh_leaf), leaf_cached=bool(not fresh_leaf and leaf))
     _save(os.path.join(state, "snapshots", today + ".json"), snap)
     snaps = sorted(os.listdir(os.path.join(state, "snapshots")))
     for old in snaps[:-SNAPSHOTS_KEEP]:
@@ -756,8 +763,21 @@ def selftest():
                  + [mk("Owner%02d" % (10 + i % 10), "RSA", nd) for i in range(25)], expect=["(b) 5 donos"]),
         scenario("(c) salto de ECC sem troca de dono", [mk("Owner%02d" % (25 + i % 5), "EC", nd) for i in range(15)]
                  + [mk("Owner01", "RSA", nd)], expect=["(c) mix", "ECC 94%"]),
-        scenario("(d) 3 falhas seguidas da fonte", [], fail_runs=3, expect=["falhou 3 execucoes"]),
+        scenario("(d) %d falhas seguidas da fonte" % FAIL_ALERT_AFTER, [], fail_runs=FAIL_ALERT_AFTER,
+                 expect=["falhou %d execucoes" % FAIL_ALERT_AFTER]),
     ]
+    # same-day repeated runs preserve cumulative added certs without re-alerting
+    d_intra = tempfile.mkdtemp(prefix="caw-intraday-", dir=os.environ.get("TMPDIR"))
+    extra_intra = [mk("Owner03", "MLDSA", nd)]
+    pem_intra = {r["fp"]: fake_pem(r["_k"], i + 1) for i, r in enumerate(rows + extra_intra)}
+    run(d_intra, base_day.isoformat(), rec_fetch=lambda: rows, pem_fetch=lambda q: pem_intra, leaf_fetch=None)
+    out_r1 = run(d_intra, nd.isoformat(), rec_fetch=lambda: rows + extra_intra, pem_fetch=lambda q: pem_intra, leaf_fetch=None)
+    out_r2 = run(d_intra, nd.isoformat(), rec_fetch=lambda: rows + extra_intra, pem_fetch=lambda q: pem_intra, leaf_fetch=None)
+    snap_r2 = _load(os.path.join(d_intra, "snapshots", nd.isoformat() + ".json"), {})
+    ok_intra = bool(out_r1) and not out_r2 and len(snap_r2.get("added", [])) == 1 and snap_r2.get("added_run") == []
+    oks.append(ok_intra)
+    results.append(("OK  " if ok_intra else "FAIL") + " intraday rerun preserves daily added count without duplicate alert")
+    shutil.rmtree(d_intra, ignore_errors=True)
     # parser sanity on the synthetic DERs
     for k, want in (("RSA", ("RSA", "RSA-2048", "RSA", "sha256RSA")), ("EC", ("EC", "EC-P384", "ECDSA", "ecdsa-SHA384")),
                     ("MLDSA", ("PQ", "ML-DSA-65", "PQ", "ML-DSA-65"))):

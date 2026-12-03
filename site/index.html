@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CA canary: is the cat on the roof?</title>
-<meta name="description" content="Daily watch of the key algorithms used by every public Certificate Authority certificate (RSA, ECC, post-quantum). Alerts if many CAs suddenly switch.">
+<meta name="description" content="Near real-time watch (every 10 minutes) of RSA, ECC and post-quantum cryptography across every public Certificate Authority certificate, Certificate Transparency logs and live TLS 1.3 handshakes.">
 <meta name="theme-color" content="#0f1117">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%A4%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -26,23 +26,31 @@
   </section>
 
   <div class="meta" id="meta">
+    <span class="live-pill" id="live-pill"><i class="live-dot" aria-hidden="true"></i><span id="live-label">LIVE · 10m</span></span>
     <span>Last check: <b id="last-check">–</b></span>
     <span>Next check: <b id="next-check">–</b></span>
-    <span>Page refreshed: <b id="refreshed">–</b></span>
+    <span>Auto-refresh: <b id="refreshed">–</b> <button type="button" class="refresh-btn" id="refresh-btn">Refresh</button></span>
   </div>
 
   <section class="cards" id="cards"></section>
+
+  <section class="panel" id="radar-panel">
+    <h2>Live TLS &amp; post-quantum radar</h2>
+    <p class="hint">Live TLS 1.3 handshakes probed every 10 minutes across major clouds, AI labs, CAs and agencies. Hybrid post-quantum key exchange (<code>X25519MLKEM768</code>) protects traffic in transit against harvest-now-decrypt-later, while X.509 certificates still authenticate with ECC or RSA until ML-DSA / SLH-DSA chains roll out.</p>
+    <div id="radar-bars"></div>
+    <div id="radar-grid" class="radar-grid"></div>
+  </section>
+
+  <section class="panel">
+    <h2>How much is RSA and how much is ECC</h2>
+    <div id="shares"></div>
+  </section>
 
   <section class="panel">
     <h2>New CA certificates per year</h2>
     <p class="hint">Roots and intermediates by the year they start being valid (notBefore). The percentage above each bar is the ECC share.</p>
     <div class="legend"><i class="sw rsa"></i>RSA <i class="sw ec"></i>ECC (ECDSA) <i class="sw pq"></i>Other / post-quantum</div>
     <div id="years" class="chart"></div>
-  </section>
-
-  <section class="panel">
-    <h2>How much is RSA and how much is ECC</h2>
-    <div id="shares"></div>
   </section>
 
   <div class="two">
@@ -60,7 +68,7 @@
 
   <section class="panel">
     <h2>Daily trend</h2>
-    <p class="hint">ECC share of all CA certificates, of active ones and of the CT sample, one point per daily check. This grows over time.</p>
+    <p class="hint">ECC share of all CA certificates, of active ones and of the CT sample, one point per UTC day. This grows over time.</p>
     <div class="legend"><i class="sw ec"></i>All CA certs <i class="sw act"></i>Active CA certs <i class="sw leaf"></i>CT sample</div>
     <div id="trend" class="chart"></div>
   </section>
@@ -78,7 +86,7 @@
   <section class="panel prose">
     <h2>Why watch this?</h2>
     <p>Every HTTPS connection trusts a chain of Certificate Authority (CA) certificates, and every one of them is signed with RSA or elliptic curves (ECC). CAs change their key algorithm slowly, over years, and for boring reasons.</p>
-    <p>So if many unrelated CAs suddenly start moving away from RSA, or away from ECC, in the same week, that is a signal worth noticing: someone may know (or fear) that the algorithm is broken before it is public. The same watch also catches the first post-quantum CA certificates (ML-DSA, SLH-DSA, composite keys) as the post-quantum migration starts.</p>
+    <p>So if many unrelated CAs suddenly start moving away from RSA, or away from ECC, in the same week, that is a signal worth noticing: someone may know (or fear) that the algorithm is broken before it is public. The same watch also catches the first post-quantum CA certificates (ML-DSA, SLH-DSA, composite keys) alongside live TLS 1.3 post-quantum key exchange adoption.</p>
     <p class="idea">“If many CAs suddenly change algorithm, the cat climbed on the roof.” Idea by <b>Narcélio</b> (narcelio_filho on Discord).</p>
   </section>
 
@@ -86,9 +94,10 @@
     <h2>Data sources</h2>
     <ul>
       <li><a href="https://www.ccadb.org/resources">CCADB</a>: the Common CA Database used by Mozilla, Microsoft, Google and Apple. Every disclosed root and intermediate CA certificate; algorithms are parsed from each certificate's public key and signature.</li>
-      <li><a href="https://crt.sh/">crt.sh</a>: Certificate Transparency search by Sectigo. A sample of the most recent logged certificates shows what is being issued right now.</li>
+      <li><a href="https://crt.sh/">crt.sh</a>: Certificate Transparency search by Sectigo. A sample of the 3,000 most recent logged certificates shows what is being issued right now.</li>
+      <li><b>Live TLS 1.3 radar</b>: direct TLS 1.3 handshakes against 16 major cloud, AI, browser, CA and government endpoints to inspect negotiated post-quantum key exchange (<code>X25519MLKEM768</code>) and live leaf X.509 certificate keys.</li>
     </ul>
-    <p>The data updates once a day (13:00 UTC) via GitHub Actions; this page reloads it every 5 minutes. Raw data: <a href="data/latest.json">latest.json</a>, <a href="data/history.json">history.json</a>, <a href="data/alerts.json">alerts.json</a>.</p>
+    <p>The watcher runs every 10 minutes via GitHub Actions, and this page auto-refreshes every 60 seconds. Raw data: <a href="data/latest.json">latest.json</a>, <a href="data/history.json">history.json</a>, <a href="data/alerts.json">alerts.json</a>.</p>
   </section>
 </main>
 

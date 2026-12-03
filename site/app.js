@@ -1,7 +1,7 @@
 (() => {
   "use strict";
-  const REFRESH_MS = 5 * 60 * 1000;
-  const RUN_HOUR_UTC = 13;
+  const REFRESH_MS = 60 * 1000;
+  const DEFAULT_CADENCE_MIN = 10;
   const $ = (id) => document.getElementById(id);
   const fmt = (n) => (n == null ? "–" : Number(n).toLocaleString("en-US"));
   const pc = (a, b) => (b ? (100 * a) / b : 0);
@@ -14,19 +14,27 @@
     return r.json();
   }
 
-  function rel(d) {
-    const s = (Date.now() - d.getTime()) / 1000;
+  function relPrecise(d) {
+    const s = Math.round((Date.now() - d.getTime()) / 1000);
     const a = Math.abs(s);
-    const u = a < 3600 ? [Math.round(a / 60), "min"] : a < 172800 ? [Math.round(a / 3600), "h"] : [Math.round(a / 86400), "days"];
-    return s >= 0 ? `${u[0]} ${u[1]} ago` : `in ${u[0]} ${u[1]}`;
+    let txt;
+    if (a < 60) txt = `${a}s`;
+    else if (a < 3600) {
+      const m = Math.floor(a / 60), rem = a % 60;
+      txt = m < 10 && rem > 0 ? `${m}m ${rem}s` : `${m} min`;
+    } else if (a < 172800) txt = `${Math.round(a / 3600)} h`;
+    else txt = `${Math.round(a / 86400)} days`;
+    return s >= 0 ? `${txt} ago` : `in ${txt}`;
   }
   const when = (d) => d.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
 
-  function nextRun() {
-    const n = new Date();
-    const t = new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate(), RUN_HOUR_UTC, 0));
-    if (t <= n) t.setUTCDate(t.getUTCDate() + 1);
-    return t;
+  function getCheckedDate(L, run) {
+    const iso = (L && L.checked_at) || (run && run.checked_at);
+    if (iso) {
+      const d = new Date(iso);
+      if (!isNaN(d.getTime())) return d;
+    }
+    return new Date(L.date + "T13:00:00Z");
   }
 
   function el(tag, attrs, parent) {
@@ -36,7 +44,38 @@
     return e;
   }
 
-  // ---------------------------------------------------------------- status
+  // ---------------------------------------------------------------- status + live meta
+  let nextPageRefreshAt = Date.now() + REFRESH_MS;
+  let isFetching = false;
+
+  function updateMetaClock() {
+    if (!lastData) return;
+    const { L, run } = lastData;
+    const cadenceMin = L.cadence_minutes || DEFAULT_CADENCE_MIN;
+    const checked = getCheckedDate(L, run);
+    const ageSec = (Date.now() - checked.getTime()) / 1000;
+    $("last-check").textContent = `${when(checked)} (${relPrecise(checked)})`;
+    $("last-check").title = "UTC data date " + L.date;
+
+    const nx = new Date(checked.getTime() + cadenceMin * 60 * 1000);
+    if (nx.getTime() > Date.now()) {
+      $("next-check").textContent = `${relPrecise(nx)} (~${cadenceMin}m cadence)`;
+    } else {
+      $("next-check").textContent = "running / due now…";
+    }
+
+    const pill = $("live-pill");
+    const lbl = $("live-label");
+    if (pill && lbl) {
+      const stale = ageSec > cadenceMin * 60 * 2.5;
+      pill.classList.toggle("stale", stale);
+      lbl.textContent = stale ? `DELAYED · ${Math.round(ageSec / 60)}m` : `LIVE · every ${cadenceMin}m`;
+    }
+
+    const leftSec = Math.max(0, Math.ceil((nextPageRefreshAt - Date.now()) / 1000));
+    $("refreshed").textContent = isFetching ? "updating…" : `in ${leftSec}s`;
+  }
+
   function renderStatus(L, run) {
     const box = $("status");
     box.classList.remove("loading", "alert");
@@ -49,15 +88,11 @@
     } else {
       $("status-title").textContent = "All quiet: the cat is off the roof";
       const pq = L.post_quantum ? `${fmt(L.post_quantum)} post-quantum CA certificate(s)` : "no post-quantum CA certificates yet";
-      $("status-sub").textContent = `No alert rule fired in the last ${L.thresholds.window_days} days across ${fmt(L.total)} public CA certificates; ${pq}.`;
+      const radarNote = L.tls_radar && L.tls_radar.ok ? `; live TLS 1.3 key exchange is ${L.tls_radar.kex_pq}/${L.tls_radar.ok} post-quantum` : "";
+      $("status-sub").textContent = `No alert rule fired in the last ${L.thresholds.window_days} days across ${fmt(L.total)} public CA certificates; ${pq}${radarNote}.`;
       $("status-alerts").innerHTML = "";
     }
-    const checked = run && run.checked_at ? new Date(run.checked_at) : new Date(L.date + "T" + String(RUN_HOUR_UTC).padStart(2, "0") + ":00:00Z");
-    $("last-check").textContent = `${when(checked)} (${rel(checked)})`;
-    $("last-check").title = "Data date " + L.date;
-    const nx = nextRun();
-    $("next-check").textContent = `${when(nx)} (${rel(nx)})`;
-    $("refreshed").textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+    updateMetaClock();
   }
 
   function renderCards(L) {
@@ -65,12 +100,66 @@
     const tAll = Object.values(all).reduce((a, b) => a + b, 0);
     const tAct = Object.values(act).reduce((a, b) => a + b, 0);
     const leaf = L.leaf ? L.leaf.key : null;
+    const rad = L.tls_radar && L.tls_radar.ok ? L.tls_radar : null;
+    const pqSub = L.post_quantum
+      ? "CA migration has started"
+      : rad
+        ? `CA certs: 0 · live TLS kex: ${rad.kex_pq}/${rad.ok} PQ`
+        : "ML-DSA / SLH-DSA / composite: none yet";
     const card = (n, l, s, cls = "") => `<div class="card ${cls}"><div class="n">${n}</div><div class="l">${l}</div>${s ? `<div class="s">${s}</div>` : ""}</div>`;
     $("cards").innerHTML =
       card(fmt(L.total), "public CA certificates", `${fmt(L.roots)} roots · ${fmt(L.intermediates)} intermediates`) +
       card(`${pc(all.RSA || 0, tAll).toFixed(0)}% / ${pc(all.EC || 0, tAll).toFixed(0)}%`, "RSA / ECC, all CA certs", `active: ${pc(act.RSA || 0, tAct).toFixed(0)}% / ${pc(act.EC || 0, tAct).toFixed(0)}%`) +
-      card(leaf ? `${pc(leaf.EC || 0, L.leaf.n).toFixed(0)}%` : "n/a", "ECC in certificates issued now", leaf ? `CT sample of ${fmt(L.leaf.n)} (crt.sh)` : "crt.sh sample unavailable today") +
-      card(fmt(L.post_quantum), "post-quantum CA certificates", L.post_quantum ? "migration has started" : "ML-DSA / SLH-DSA / composite: none yet", "pq");
+      card(leaf ? `${pc(leaf.EC || 0, L.leaf.n).toFixed(0)}%` : "n/a", "ECC in certificates issued now", leaf ? `CT sample of ${fmt(L.leaf.n)} (crt.sh)` : "crt.sh sample unavailable") +
+      card(fmt(L.post_quantum), "post-quantum CA certificates", pqSub, "pq");
+  }
+
+  // ---------------------------------------------------------------- live TLS & PQ radar
+  function renderRadar(L) {
+    const panel = $("radar-panel");
+    const R = L.tls_radar;
+    if (!R || !R.endpoints || !R.endpoints.length) {
+      panel.style.display = "none";
+      return;
+    }
+    panel.style.display = "";
+    const okEps = R.endpoints.filter((e) => e.ok);
+    const nOk = okEps.length || 1;
+    const kexPQ = okEps.filter((e) => e.kex_family === "PQ").length;
+    const kexEC = okEps.filter((e) => e.kex_family === "EC").length;
+    const kexOther = Math.max(0, okEps.length - kexPQ - kexEC);
+    const certRSA = (R.cert_by_key && R.cert_by_key.RSA) || 0;
+    const certEC = (R.cert_by_key && R.cert_by_key.EC) || 0;
+    const certPQ = R.cert_pq || 0;
+
+    const pKexPQ = pc(kexPQ, nOk), pKexEC = pc(kexEC + kexOther, nOk);
+    const pCertRSA = pc(certRSA, nOk), pCertEC = pc(certEC, nOk), pCertPQ = pc(certPQ, nOk);
+
+    $("radar-bars").innerHTML =
+      `<div class="share"><div class="t"><span>TLS 1.3 key exchange in transit (protects traffic now)</span><span>${kexPQ}/${okEps.length} post-quantum hybrid</span></div>` +
+      `<div class="bar">` +
+      (kexPQ ? `<div class="o" style="width:${pKexPQ}%">${pKexPQ >= 18 ? "PQ hybrid " : ""}${pKexPQ.toFixed(0)}%</div>` : "") +
+      (kexEC + kexOther ? `<div class="e" style="width:${pKexEC}%">${pKexEC >= 14 ? "ECC " : ""}${pKexEC.toFixed(0)}%</div>` : "") +
+      `</div></div>` +
+      `<div class="share"><div class="t"><span>Leaf X.509 certificate keys on the same endpoints</span><span>${certEC} ECC · ${certRSA} RSA · ${certPQ} PQ</span></div>` +
+      `<div class="bar">` +
+      (certRSA ? `<div class="r" style="width:${pCertRSA}%">${pCertRSA >= 12 ? "RSA " : ""}${pCertRSA.toFixed(0)}%</div>` : "") +
+      (certPQ ? `<div class="o" style="width:${Math.max(pCertPQ, 2)}%">PQ ${pCertPQ.toFixed(0)}%</div>` : "") +
+      (certEC ? `<div class="e" style="width:${pCertEC}%">${pCertEC >= 12 ? "ECC " : ""}${pCertEC.toFixed(0)}%</div>` : "") +
+      `</div></div>`;
+
+    const clsFor = (fam) => (fam === "PQ" ? "pq" : fam === "RSA" ? "rsa" : fam === "EC" ? "ec" : "muted");
+    $("radar-grid").innerHTML = R.endpoints.map((e) => {
+      if (!e.ok) {
+        return `<div class="ep"><div class="ep-main"><b>${esc(e.name)}</b><small>${esc(e.host)} · timeout</small></div><div class="ep-tags"><span class="alg muted">unreachable</span></div></div>`;
+      }
+      return `<div class="ep">` +
+        `<div class="ep-main"><b>${esc(e.name)}</b><small title="${esc(e.host)} · ${esc(e.issuer)}">${esc(e.host)} · ${esc(e.issuer)}</small></div>` +
+        `<div class="ep-tags">` +
+        `<span class="alg ${clsFor(e.kex_family)}" title="Negotiated TLS 1.3 key exchange">${esc(e.kex)}</span>` +
+        `<span class="alg ${clsFor(e.cert_kf)}" title="Leaf X.509 key (${esc(e.cert_sig)})">${esc(e.cert_key)}</span>` +
+        `</div></div>`;
+    }).join("");
   }
 
   // ---------------------------------------------------------------- per-year bars
@@ -141,6 +230,7 @@
     document.querySelectorAll(".bdays").forEach((e) => (e.textContent = w.baseline_days));
     const nW = sum(w.new), nB = sum(w.baseline);
     const p = (v) => (v == null ? "–" : v.toFixed(0) + "%");
+    const crtNote = L.source.crtsh_ok ? (L.source.crtsh_cached ? "ok (cached today)" : "ok") : "unavailable (optional)";
     $("window").innerHTML = `<table class="kv">
       <tr><td>New CA certs, last ${w.days} days</td><td>${fmt(nW)} (ECC ${p(w.new_ec_pct)})</td></tr>
       <tr><td>New CA certs, previous ${w.baseline_days} days</td><td>${fmt(nB)} (ECC ${p(w.baseline_ec_pct)})</td></tr>
@@ -148,7 +238,7 @@
       <tr><td>Share moves passing all gates</td><td>${w.share_shifts.length ? w.share_shifts.map((s) => `${s.family} ${s.baseline_pct}%→${s.window_pct}%`).join(", ") : "none"}</td></tr>
       <tr><td>Non RSA/ECC algorithms seen</td><td>${Object.keys(L.exotic).length ? Object.entries(L.exotic).map(([k, v]) => `${esc(k)} ×${v}`).join(", ") : "none"}</td></tr>
       <tr><td>CCADB source</td><td>${L.source.ccadb_ok ? "ok" : `failing (${L.source.fail_count} runs)`}</td></tr>
-      <tr><td>crt.sh source</td><td>${L.source.crtsh_ok ? "ok" : "unavailable (optional)"}</td></tr>
+      <tr><td>crt.sh source</td><td>${crtNote}</td></tr>
     </table>`;
   }
 
@@ -187,7 +277,7 @@
       const p = document.createElement("p");
       p.className = "hint";
       p.style.margin = "8px 0 0";
-      p.textContent = `${n} daily check${n > 1 ? "s" : ""} so far; the line fills in as the watcher runs each day.`;
+      p.textContent = `${n} UTC day${n > 1 ? "s" : ""} recorded so far; one daily point is added each UTC day.`;
       $("trend").appendChild(p);
     }
   }
@@ -202,13 +292,13 @@
       ["a", "First post-quantum or other non-RSA/ECC CA certificate", `Any new CA certificate whose key or signature is not RSA or ECDSA (ML-DSA, SLH-DSA, ML-KEM, composite, Ed25519, GOST…), or a new key type in the CT sample.`, `Fires on the very first one. Today: ${Object.keys(L.exotic).length ? Object.keys(L.exotic).join(", ") : "none seen"}.`, pqOk],
       ["b", "Many CA owners switch key family at once", `At least ${T.owner_switch_n} different CA owners, each with ≥${T.min_owner_history} certificates in the previous ${Math.round(T.dominant_lookback_days / 365)} years, issue most of their new CA certificates in the last ${T.window_days} days with a different key family than the one they used to use.`, `Today: ${w.owner_switches.length} owner(s) switched.`, w.owner_switches.length < T.owner_switch_n],
       ["c", "Sudden RSA/ECC share jump", `The RSA or ECC share of CA certificates added in the last ${T.window_days} days moves more than ${T.share_shift_pp} percentage points versus the previous ${T.baseline_days} days, the move is statistically strong (binomial z ≥ ${T.min_shift_z}), and the growing family comes from ≥${T.min_shift_owners} distinct owners (one CA dumping a batch does not count).`, `Needs ≥${T.min_window_certs} new certs in the window and ≥${T.min_baseline_certs} in the baseline. Re-alerts are suppressed for ${T.cooldown_days} days unless it gets worse.`, !w.share_shifts.length],
-      ["d", "The watcher goes blind", `The CCADB source fails ${T.fail_alert_after} runs in a row (then every 7 more). crt.sh is optional and never alerts by failing.`, `Today: ${L.source.fail_count} consecutive failure(s).`, L.source.fail_count < T.fail_alert_after],
+      ["d", "The watcher goes blind", `The CCADB source fails ${T.fail_alert_after} runs in a row (about 1 hour at 10-minute cadence). crt.sh is optional and never alerts by failing.`, `Today: ${L.source.fail_count} consecutive failure(s).`, L.source.fail_count < T.fail_alert_after],
     ];
     $("rules").innerHTML = rules.map(([k, t, d, s, ok]) => `<li data-k="${k}"><b>${esc(t)} ${pill(k, ok)}</b>${esc(d)}<small>${esc(s)}</small></li>`).join("");
   }
 
   function renderLog(A) {
-    if (!A.length) { $("log").innerHTML = '<p class="empty">No alerts so far. The log starts on the first daily run (30 Nov 2026).</p>'; return; }
+    if (!A.length) { $("log").innerHTML = '<p class="empty">No alerts so far. Continuous watch started on 30 Nov 2026.</p>'; return; }
     $("log").innerHTML = A.slice().reverse().map((a) => `<div class="entry"><div class="d">${esc(a.date)} · rule (${esc(a.rule)})</div><b>${esc(a.title)}</b>
       <div class="x">${esc(a.text)}${(a.details || []).map((d) => "<br>· " + esc(d)).join("")}</div></div>`).join("");
   }
@@ -216,29 +306,45 @@
   // ---------------------------------------------------------------- main
   let lastData = null;
   async function load() {
+    if (isFetching) return;
+    isFetching = true;
+    const btn = $("refresh-btn");
+    if (btn) btn.disabled = true;
+    updateMetaClock();
     try {
       const [L, H, A, run] = await Promise.all([
         getJSON("data/latest.json"), getJSON("data/history.json"), getJSON("data/alerts.json"),
         getJSON("data/run.json").catch(() => null),
       ]);
       lastData = { L, H, A, run };
+      nextPageRefreshAt = Date.now() + REFRESH_MS;
       draw();
     } catch (e) {
+      nextPageRefreshAt = Date.now() + REFRESH_MS;
       if (!lastData) {
         $("status-title").textContent = "Could not load data";
         $("status-sub").textContent = String(e.message || e);
       }
+    } finally {
+      isFetching = false;
+      if (btn) btn.disabled = false;
+      updateMetaClock();
     }
   }
   function draw() {
     if (!lastData) return;
     const { L, H, A, run } = lastData;
-    renderStatus(L, run); renderCards(L); renderYears(L); renderShares(L); renderIssuers(L);
+    renderStatus(L, run); renderCards(L); renderRadar(L); renderShares(L); renderYears(L); renderIssuers(L);
     renderWindow(L); renderTrend(H); renderRules(L); renderLog(A);
   }
   let rt;
   addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 200); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+  const btn = $("refresh-btn");
+  if (btn) btn.addEventListener("click", () => load());
   load();
-  setInterval(load, REFRESH_MS);
+  setInterval(() => {
+    if (Date.now() >= nextPageRefreshAt) load();
+    else updateMetaClock();
+  }, 1000);
 })();

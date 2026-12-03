@@ -3,6 +3,7 @@
   "EC": 1274,
   "RSA": 3157
  },
+ "added_last_run": 0,
  "added_since_last_run": 0,
  "by_key": {
   "EC": 1801,
@@ -36,6 +37,8 @@
   "ECDSA": 1567,
   "RSA": 8844
  },
+ "cadence_minutes": 10,
+ "checked_at": "2026-12-03T12:23:34Z",
  "date": "2026-12-03",
  "exotic": {},
  "intermediates": 9475,
@@ -85,10 +88,12 @@
  },
  "post_quantum": 0,
  "recent_alerts": [],
+ "removed_last_run": 0,
  "removed_since_last_run": 0,
  "roots": 951,
  "source": {
   "ccadb_ok": true,
+  "crtsh_cached": false,
   "crtsh_ok": true,
   "fail_count": 0,
   "last_ok": "2026-12-03",
@@ -99,7 +104,7 @@
   "baseline_days": 90,
   "cooldown_days": 7,
   "dominant_lookback_days": 1095,
-  "fail_alert_after": 3,
+  "fail_alert_after": 6,
   "leaf_sample_size": 3000,
   "min_baseline_certs": 30,
   "min_owner_history": 3,
@@ -109,6 +114,199 @@
   "owner_switch_n": 5,
   "share_shift_pp": 20.0,
   "window_days": 7
+ },
+ "tls_radar": {
+  "cert_by_key": {
+   "EC": 10,
+   "RSA": 6
+  },
+  "cert_pq": 0,
+  "checked_at": "2026-12-03T12:23:34Z",
+  "endpoints": [
+   {
+    "cert_key": "EC-P256",
+    "cert_kf": "EC",
+    "cert_sig": "ecdsa-SHA256",
+    "host": "cloudflare.com",
+    "issuer": "Google Trust Services",
+    "kex": "X25519MLKEM768",
+    "kex_family": "PQ",
+    "name": "Cloudflare",
+    "ok": true
+   },
+   {
+    "cert_key": "EC-P256",
+    "cert_kf": "EC",
+    "cert_sig": "ecdsa-SHA256",
+    "host": "www.google.com",
+    "issuer": "Google Trust Services",
+    "kex": "X25519MLKEM768",
+    "kex_family": "PQ",
+    "name": "Google",
+    "ok": true
+   },
+   {
+    "cert_key": "RSA-2048",
+    "cert_kf": "RSA",
+    "cert_sig": "sha256RSA",
+    "host": "www.apple.com",
+    "issuer": "Apple Inc.",
+    "kex": "X25519MLKEM768",
+    "kex_family": "PQ",
+    "name": "Apple",
+    "ok": true
+   },
+   {
+    "cert_key": "RSA-2048",
+    "cert_kf": "RSA",
+    "cert_sig": "sha384RSA",
+    "host": "www.microsoft.com",
+    "issuer": "Microsoft Corporation",
+    "kex": "X25519MLKEM768",
+    "kex_family": "PQ",
+    "name": "Microsoft",
+    "ok": true
+   },
+   {
+    "cert_key": "RSA-2048",
+    "cert_kf": "RSA",
+    "cert_sig": "sha256RSA",
+    "host": "aws.amazon.com",
+    "issuer": "Amazon",
+    "kex": "X25519MLKEM768",
+    "kex_family": "PQ",
+    "name": "Amazon AWS",
+    "ok": true
+   },
+   {
+    "cert_key": "EC-P256",
+    "cert_kf": "EC",
+    "cert_sig": "ecdsa-SHA256",
+    "host": "api.openai.com",
+    "issuer": "Google Trust Services",
+    "kex": "X25519MLKEM768",
+    "kex_family": "PQ",
+    "name": "OpenAI",
+    "ok": true
+   },
+   {
+    "cert_key": "EC-P256",
+    "cert_kf": "EC",
+    "cert_sig": "ecdsa-SHA256",
+    "host": "api.anthropic.com",
+    "issuer": "Google Trust Services",
+    "kex": "X25519MLKEM768",
+    "kex_family": "PQ",
+    "name": "Anthropic",
+    "ok": true
+   },
+   {
+    "cert_key": "EC-P256",
+    "cert_kf": "EC",
+    "cert_sig": "ecdsa-SHA384",
+    "host": "www.oracle.com",
+    "issuer": "DigiCert Inc",
+    "kex": "X25519MLKEM768",
+    "kex_family": "PQ",
+    "name": "Oracle",
+    "ok": true
+   },
+   {
+    "cert_key": "RSA-2048",
+    "cert_kf": "RSA",
+    "cert_sig": "sha256RSA",
+    "host": "www.fastly.com",
+    "issuer": "Certainly",
+    "kex": "X25519MLKEM768",
+    "kex_family": "PQ",
+    "name": "Fastly",
+    "ok": true
+   },
+   {
+    "cert_key": "EC-P256",
+    "cert_kf": "EC",
+    "cert_sig": "ecdsa-SHA256",
+    "host": "github.com",
+    "issuer": "Sectigo Limited",
+    "kex": "X25519",
+    "kex_family": "EC",
+    "name": "GitHub",
+    "ok": true
+   },
+   {
+    "cert_key": "EC-P256",
+    "cert_kf": "EC",
+    "cert_sig": "ecdsa-SHA256",
+    "host": "signal.org",
+    "issuer": "Google Trust Services",
+    "kex": "X25519MLKEM768",
+    "kex_family": "PQ",
+    "name": "Signal",
+    "ok": true
+   },
+   {
+    "cert_key": "EC-P256",
+    "cert_kf": "EC",
+    "cert_sig": "ecdsa-SHA384",
+    "host": "letsencrypt.org",
+    "issuer": "Let's Encrypt",
+    "kex": "X25519MLKEM768",
+    "kex_family": "PQ",
+    "name": "Let's Encrypt",
+    "ok": true
+   },
+   {
+    "cert_key": "RSA-2048",
+    "cert_kf": "RSA",
+    "cert_sig": "sha256RSA",
+    "host": "www.digicert.com",
+    "issuer": "DigiCert Inc",
+    "kex": "X25519MLKEM768",
+    "kex_family": "PQ",
+    "name": "DigiCert",
+    "ok": true
+   },
+   {
+    "cert_key": "RSA-2048",
+    "cert_kf": "RSA",
+    "cert_sig": "sha256RSA",
+    "host": "www.sectigo.com",
+    "issuer": "Sectigo Limited",
+    "kex": "X25519MLKEM768",
+    "kex_family": "PQ",
+    "name": "Sectigo",
+    "ok": true
+   },
+   {
+    "cert_key": "EC-P256",
+    "cert_kf": "EC",
+    "cert_sig": "ecdsa-SHA384",
+    "host": "www.nist.gov",
+    "issuer": "Let's Encrypt",
+    "kex": "X25519MLKEM768",
+    "kex_family": "PQ",
+    "name": "NIST",
+    "ok": true
+   },
+   {
+    "cert_key": "EC-P256",
+    "cert_kf": "EC",
+    "cert_sig": "ecdsa-SHA384",
+    "host": "www.cisa.gov",
+    "issuer": "DigiCert Inc",
+    "kex": "X25519MLKEM768",
+    "kex_family": "PQ",
+    "name": "CISA",
+    "ok": true
+   }
+  ],
+  "kex_by_group": {
+   "X25519": 1,
+   "X25519MLKEM768": 15
+  },
+  "kex_pq": 15,
+  "ok": 16,
+  "total": 16
  },
  "top_owners_90d": [
   {

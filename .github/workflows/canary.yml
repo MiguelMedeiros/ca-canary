@@ -2,11 +2,11 @@ name: CA canary
 
 on:
   schedule:
-    - cron: "0 13 * * *"
+    - cron: "*/10 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/canary.yml"]
+    paths: ["site/**", "canary/**", ".github/workflows/canary.yml"]
 
 permissions: {}
 
@@ -16,35 +16,55 @@ concurrency:
 
 jobs:
   check:
-    name: Check CA algorithms
-    if: github.event_name != 'push'
+    name: Check CA & live TLS algorithms
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install psql (for the optional crt.sh sample)
         continue-on-error: true
-        timeout-minutes: 5
+        timeout-minutes: 4
         run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
       - name: Self-test the alert rules
         run: python3 canary/watch.py --selftest
-      - name: Run the watcher
+      - name: Run the watcher and live TLS radar
         run: python3 canary/ci.py
-      - name: Commit data if it changed
+      - name: Build site artifact
         run: |
-          if [ -z "$(git status --porcelain data)" ]; then echo "no data change"; exit 0; fi
+          mkdir -p _site/data
+          cp site/* _site/
+          cp data/latest.json data/history.json data/alerts.json _site/data/
+          CHECKED_AT="$(python3 -c 'import json; print(json.load(open("data/latest.json")).get("checked_at") or "")')"
+          printf '{"checked_at":"%s","event":"%s"}\n' "$CHECKED_AT" "$GITHUB_EVENT_NAME" > _site/data/run.json
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+      - name: Commit persistent state if CA data or UTC day changed
+        run: |
+          NEED_COMMIT=0
+          if [ -n "$(git status --porcelain data/state/seen.json.gz data/state/algo_cache.json.gz data/alerts.json)" ]; then
+            NEED_COMMIT=1
+          elif [ -n "$(git ls-files --others --exclude-standard data/snapshots)" ]; then
+            NEED_COMMIT=1
+          elif ! git diff --quiet -- data/state/status.json && grep -q '"fail_count":[1-9]' data/state/status.json 2>/dev/null; then
+            NEED_COMMIT=1
+          fi
+          if [ "$NEED_COMMIT" = "0" ]; then
+            echo "no new CA state or daily snapshot; skipping git commit (Pages deploys fresh live JSON)"
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
-          git commit -q -m "data: daily check $(date -u +%F)"
+          git commit -q -m "data: check $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin main
           git push
 
   deploy:
     name: Deploy site
     needs: check
-    if: always() && (needs.check.result == 'success' || needs.check.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -54,19 +74,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: main
-          persist-credentials: false
-      - name: Build site
-        run: |
-          mkdir -p _site/data
-          cp site/* _site/
-          cp data/latest.json data/history.json data/alerts.json _site/data/
-          printf '{"checked_at":"%s","event":"%s"}\n' "$(git log -1 --format=%cI -- data/latest.json data/history.json)" "$GITHUB_EVENT_NAME" > _site/data/run.json
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with:
-          path: _site
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
