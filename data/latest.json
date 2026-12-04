@@ -1,17 +1,17 @@
 {
  "active_by_key": {
-  "EC": 1274,
-  "RSA": 3158
+  "EC": 1277,
+  "RSA": 3161
  },
- "added_last_run": 0,
- "added_since_last_run": 0,
+ "added_last_run": 6,
+ "added_since_last_run": 6,
  "by_key": {
-  "EC": 1801,
-  "RSA": 8611
+  "EC": 1804,
+  "RSA": 8614
  },
  "by_key_detail": {
   "EC-P256": 661,
-  "EC-P384": 1113,
+  "EC-P384": 1116,
   "EC-P521": 27,
   "RSA-1024": 82,
   "RSA-2045": 2,
@@ -19,29 +19,29 @@
   "RSA-2047": 7,
   "RSA-2048": 5146,
   "RSA-3072": 466,
-  "RSA-4096": 2903
+  "RSA-4096": 2906
  },
  "by_sig": {
   "RSA-PSS": 7,
   "ecdsa-SHA256": 151,
-  "ecdsa-SHA384": 1384,
+  "ecdsa-SHA384": 1387,
   "ecdsa-SHA512": 32,
   "md2RSA": 11,
   "md5RSA": 40,
   "sha1RSA": 2152,
   "sha256RSA": 4856,
-  "sha384RSA": 1476,
+  "sha384RSA": 1479,
   "sha512RSA": 303
  },
  "by_sig_family": {
-  "ECDSA": 1567,
-  "RSA": 8845
+  "ECDSA": 1570,
+  "RSA": 8848
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-04T00:12:55Z",
+ "checked_at": "2026-12-04T19:25:55Z",
  "date": "2026-12-04",
  "exotic": {},
- "intermediates": 9476,
+ "intermediates": 9482,
  "leaf": {
   "key": {
    "EC": 1724,
@@ -121,7 +121,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-04T00:12:55Z",
+  "checked_at": "2026-12-04T19:25:55Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -325,6 +325,13 @@
   },
   {
    "keys": {
+    "EC": 6,
+    "RSA": 11
+   },
+   "owner": "Sectigo"
+  },
+  {
+   "keys": {
     "EC": 7,
     "RSA": 6
    },
@@ -351,20 +358,13 @@
   },
   {
    "keys": {
-    "EC": 3,
-    "RSA": 8
-   },
-   "owner": "Sectigo"
-  },
-  {
-   "keys": {
     "EC": 2,
     "RSA": 4
    },
    "owner": "NAVER Cloud Trust Services"
   }
  ],
- "total": 10427,
+ "total": 10433,
  "window": {
   "baseline": {
    "EC": 54,
@@ -374,9 +374,10 @@
   "baseline_ec_pct": 34.8,
   "days": 7,
   "new": {
-   "RSA": 1
+   "EC": 3,
+   "RSA": 4
   },
-  "new_ec_pct": 0.0,
+  "new_ec_pct": 42.9,
   "owner_switches": [],
   "share_shifts": []
  },
@@ -568,8 +569,8 @@
    "year": 2025
   },
   {
-   "EC": 230,
-   "RSA": 376,
+   "EC": 233,
+   "RSA": 379,
    "other": 0,
    "year": 2026
   }
