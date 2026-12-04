@@ -3,8 +3,8 @@
   "EC": 1274,
   "RSA": 3158
  },
- "added_last_run": 1,
- "added_since_last_run": 1,
+ "added_last_run": 0,
+ "added_since_last_run": 0,
  "by_key": {
   "EC": 1801,
   "RSA": 8611
@@ -38,8 +38,8 @@
   "RSA": 8845
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-03T21:37:54Z",
- "date": "2026-12-03",
+ "checked_at": "2026-12-04T00:12:55Z",
+ "date": "2026-12-04",
  "exotic": {},
  "intermediates": 9476,
  "leaf": {
@@ -96,7 +96,7 @@
   "crtsh_cached": false,
   "crtsh_ok": true,
   "fail_count": 0,
-  "last_ok": "2026-12-03",
+  "last_ok": "2026-12-04",
   "no_pem": 15
  },
  "status": "quiet",
@@ -121,7 +121,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-03T21:37:54Z",
+  "checked_at": "2026-12-04T00:12:55Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -325,17 +325,17 @@
   },
   {
    "keys": {
-    "EC": 4,
-    "RSA": 9
-   },
-   "owner": "BEIJING CERTIFICATE AUTHORITY Co., Ltd."
-  },
-  {
-   "keys": {
     "EC": 7,
     "RSA": 6
    },
    "owner": "DigiCert"
+  },
+  {
+   "keys": {
+    "EC": 4,
+    "RSA": 9
+   },
+   "owner": "BEIJING CERTIFICATE AUTHORITY Co., Ltd."
   },
   {
    "keys": {
