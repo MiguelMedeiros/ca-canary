@@ -1,17 +1,17 @@
 {
  "active_by_key": {
-  "EC": 1276,
+  "EC": 1279,
   "RSA": 3160
  },
- "added_last_run": 0,
- "added_since_last_run": 0,
+ "added_last_run": 3,
+ "added_since_last_run": 3,
  "by_key": {
-  "EC": 1804,
+  "EC": 1807,
   "RSA": 8614
  },
  "by_key_detail": {
   "EC-P256": 661,
-  "EC-P384": 1116,
+  "EC-P384": 1119,
   "EC-P521": 27,
   "RSA-1024": 82,
   "RSA-2045": 2,
@@ -25,7 +25,7 @@
   "RSA-PSS": 7,
   "ecdsa-SHA256": 151,
   "ecdsa-SHA384": 1387,
-  "ecdsa-SHA512": 32,
+  "ecdsa-SHA512": 35,
   "md2RSA": 11,
   "md5RSA": 40,
   "sha1RSA": 2152,
@@ -34,54 +34,56 @@
   "sha512RSA": 303
  },
  "by_sig_family": {
-  "ECDSA": 1570,
+  "ECDSA": 1573,
   "RSA": 8848
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-07T00:03:43Z",
+ "checked_at": "2026-12-07T13:39:51Z",
  "date": "2026-12-07",
  "exotic": {},
- "intermediates": 9482,
+ "intermediates": 9485,
  "leaf": {
   "key": {
-   "EC": 1849,
-   "RSA": 1151
+   "EC": 1799,
+   "RSA": 1201
   },
   "n": 3000,
   "orgs": {
    "Amazon": {
-    "EC": 27,
-    "RSA": 35
+    "EC": 70,
+    "RSA": 107
    },
    "DigiCert Inc": {
-    "RSA": 14
+    "EC": 1,
+    "RSA": 21
    },
    "GoDaddy.com": {
-    "RSA": 13
+    "RSA": 21
    },
    "Google Trust Services": {
-    "EC": 383,
-    "RSA": 179
+    "EC": 414,
+    "RSA": 107
    },
    "Let's Encrypt": {
-    "EC": 1172,
-    "RSA": 850
+    "EC": 1009,
+    "RSA": 904
    },
    "SSL Corporation": {
-    "EC": 68
+    "EC": 65,
+    "RSA": 2
    },
    "Sectigo Limited": {
-    "EC": 83,
-    "RSA": 18
+    "EC": 51,
+    "RSA": 17
    },
    "ZeroSSL GmbH": {
-    "EC": 104,
-    "RSA": 26
+    "EC": 188,
+    "RSA": 12
    }
   },
   "sig": {
-   "ECDSA": 1847,
-   "RSA": 1153
+   "ECDSA": 1790,
+   "RSA": 1210
   }
  },
  "post_quantum": 0,
@@ -119,7 +121,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-07T00:03:43Z",
+  "checked_at": "2026-12-07T13:39:51Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -362,7 +364,7 @@
    "owner": "NAVER Cloud Trust Services"
   }
  ],
- "total": 10433,
+ "total": 10436,
  "window": {
   "baseline": {
    "EC": 54,
@@ -372,10 +374,10 @@
   "baseline_ec_pct": 35.1,
   "days": 7,
   "new": {
-   "EC": 3,
+   "EC": 6,
    "RSA": 4
   },
-  "new_ec_pct": 42.9,
+  "new_ec_pct": 60.0,
   "owner_switches": [],
   "share_shifts": []
  },
@@ -567,7 +569,7 @@
    "year": 2025
   },
   {
-   "EC": 233,
+   "EC": 236,
    "RSA": 379,
    "other": 0,
    "year": 2026
