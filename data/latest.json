@@ -3,8 +3,8 @@
   "EC": 1279,
   "RSA": 3160
  },
- "added_last_run": 3,
- "added_since_last_run": 3,
+ "added_last_run": 0,
+ "added_since_last_run": 0,
  "by_key": {
   "EC": 1807,
   "RSA": 8614
@@ -38,52 +38,50 @@
   "RSA": 8848
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-07T13:39:51Z",
- "date": "2026-12-07",
+ "checked_at": "2026-12-08T08:24:05Z",
+ "date": "2026-12-08",
  "exotic": {},
  "intermediates": 9485,
  "leaf": {
   "key": {
-   "EC": 1799,
-   "RSA": 1201
+   "EC": 1849,
+   "RSA": 1151
   },
   "n": 3000,
   "orgs": {
    "Amazon": {
-    "EC": 70,
-    "RSA": 107
+    "EC": 27,
+    "RSA": 35
    },
    "DigiCert Inc": {
-    "EC": 1,
-    "RSA": 21
+    "RSA": 14
    },
    "GoDaddy.com": {
-    "RSA": 21
+    "RSA": 13
    },
    "Google Trust Services": {
-    "EC": 414,
-    "RSA": 107
+    "EC": 383,
+    "RSA": 179
    },
    "Let's Encrypt": {
-    "EC": 1009,
-    "RSA": 904
+    "EC": 1172,
+    "RSA": 850
    },
    "SSL Corporation": {
-    "EC": 65,
-    "RSA": 2
+    "EC": 68
    },
    "Sectigo Limited": {
-    "EC": 51,
-    "RSA": 17
+    "EC": 83,
+    "RSA": 18
    },
    "ZeroSSL GmbH": {
-    "EC": 188,
-    "RSA": 12
+    "EC": 104,
+    "RSA": 26
    }
   },
   "sig": {
-   "ECDSA": 1790,
-   "RSA": 1210
+   "ECDSA": 1847,
+   "RSA": 1153
   }
  },
  "post_quantum": 0,
@@ -96,7 +94,7 @@
   "crtsh_cached": false,
   "crtsh_ok": true,
   "fail_count": 0,
-  "last_ok": "2026-12-07",
+  "last_ok": "2026-12-08",
   "no_pem": 15
  },
  "status": "quiet",
@@ -121,7 +119,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-07T13:39:51Z",
+  "checked_at": "2026-12-08T08:24:05Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -346,15 +344,15 @@
   },
   {
    "keys": {
-    "RSA": 12
-   },
-   "owner": "Asseco Data Systems S.A."
-  },
-  {
-   "keys": {
     "RSA": 11
    },
    "owner": "Taiwan-CA Inc. (TWCA)"
+  },
+  {
+   "keys": {
+    "RSA": 7
+   },
+   "owner": "Asseco Data Systems S.A."
   },
   {
    "keys": {
@@ -367,11 +365,11 @@
  "total": 10436,
  "window": {
   "baseline": {
-   "EC": 54,
-   "RSA": 100
+   "EC": 52,
+   "RSA": 98
   },
   "baseline_days": 90,
-  "baseline_ec_pct": 35.1,
+  "baseline_ec_pct": 34.7,
   "days": 7,
   "new": {
    "EC": 6,
