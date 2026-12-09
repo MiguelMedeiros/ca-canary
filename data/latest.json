@@ -3,8 +3,8 @@
   "EC": 1292,
   "RSA": 3149
  },
- "added_last_run": 17,
- "added_since_last_run": 17,
+ "added_last_run": 0,
+ "added_since_last_run": 0,
  "by_key": {
   "EC": 1820,
   "RSA": 8618
@@ -38,52 +38,52 @@
   "RSA": 8852
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-08T20:40:35Z",
- "date": "2026-12-08",
+ "checked_at": "2026-12-09T00:00:39Z",
+ "date": "2026-12-09",
  "exotic": {},
  "intermediates": 9502,
  "leaf": {
   "key": {
-   "EC": 1799,
-   "RSA": 1201
+   "EC": 1724,
+   "RSA": 1276
   },
   "n": 3000,
   "orgs": {
    "Amazon": {
-    "EC": 70,
-    "RSA": 107
-   },
-   "DigiCert Inc": {
-    "EC": 1,
-    "RSA": 21
-   },
-   "GoDaddy.com": {
-    "RSA": 21
+    "EC": 127,
+    "RSA": 117
    },
    "Google Trust Services": {
-    "EC": 414,
-    "RSA": 107
+    "EC": 475,
+    "RSA": 174
    },
    "Let's Encrypt": {
-    "EC": 1009,
-    "RSA": 904
+    "EC": 888,
+    "RSA": 791
+   },
+   "Microsoft Corporation": {
+    "RSA": 76
    },
    "SSL Corporation": {
-    "EC": 65,
+    "EC": 46,
     "RSA": 2
    },
    "Sectigo Limited": {
-    "EC": 51,
-    "RSA": 17
+    "EC": 60,
+    "RSA": 36
+   },
+   "TrustAsia Technologies": {
+    "EC": 2,
+    "RSA": 28
    },
    "ZeroSSL GmbH": {
-    "EC": 188,
-    "RSA": 12
+    "EC": 115,
+    "RSA": 6
    }
   },
   "sig": {
-   "ECDSA": 1790,
-   "RSA": 1210
+   "ECDSA": 1721,
+   "RSA": 1279
   }
  },
  "post_quantum": 0,
@@ -96,7 +96,7 @@
   "crtsh_cached": false,
   "crtsh_ok": true,
   "fail_count": 0,
-  "last_ok": "2026-12-08",
+  "last_ok": "2026-12-09",
   "no_pem": 15
  },
  "status": "quiet",
@@ -121,7 +121,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-08T20:40:35Z",
+  "checked_at": "2026-12-09T00:00:39Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
