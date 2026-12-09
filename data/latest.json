@@ -3,11 +3,11 @@
   "EC": 1292,
   "RSA": 3150
  },
- "added_last_run": 1,
- "added_since_last_run": 1,
+ "added_last_run": 4,
+ "added_since_last_run": 5,
  "by_key": {
   "EC": 1820,
-  "RSA": 8619
+  "RSA": 8623
  },
  "by_key_detail": {
   "EC-P256": 661,
@@ -19,7 +19,7 @@
   "RSA-2047": 7,
   "RSA-2048": 5146,
   "RSA-3072": 466,
-  "RSA-4096": 2911
+  "RSA-4096": 2915
  },
  "by_sig": {
   "RSA-PSS": 7,
@@ -29,19 +29,19 @@
   "md2RSA": 11,
   "md5RSA": 40,
   "sha1RSA": 2152,
-  "sha256RSA": 4857,
+  "sha256RSA": 4858,
   "sha384RSA": 1483,
-  "sha512RSA": 303
+  "sha512RSA": 306
  },
  "by_sig_family": {
   "ECDSA": 1586,
-  "RSA": 8853
+  "RSA": 8857
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-09T10:26:59Z",
+ "checked_at": "2026-12-09T13:58:16Z",
  "date": "2026-12-09",
  "exotic": {},
- "intermediates": 9503,
+ "intermediates": 9507,
  "leaf": {
   "key": {
    "EC": 1799,
@@ -121,7 +121,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-09T10:26:59Z",
+  "checked_at": "2026-12-09T13:58:16Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -364,7 +364,7 @@
    "owner": "NAVER Cloud Trust Services"
   }
  ],
- "total": 10454,
+ "total": 10458,
  "window": {
   "baseline": {
    "EC": 52,
@@ -375,9 +375,9 @@
   "days": 7,
   "new": {
    "EC": 19,
-   "RSA": 9
+   "RSA": 13
   },
-  "new_ec_pct": 67.9,
+  "new_ec_pct": 59.4,
   "owner_switches": [
    {
     "from": "RSA",
@@ -583,7 +583,7 @@
   },
   {
    "EC": 249,
-   "RSA": 384,
+   "RSA": 388,
    "other": 0,
    "year": 2026
   }
