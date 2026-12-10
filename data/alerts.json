@@ -1,1 +1,9 @@
-[]
+[
+ {
+  "date": "2026-12-10",
+  "details": [],
+  "rule": "c",
+  "text": "(c) mix de chave em certs de CA novos: RSA 38% / ECC 62% nos ultimos 7d (n=32, 4 donos) vs RSA 66% / ECC 34% nos 90d anteriores (n=151); limiar 20pp",
+  "title": "RSA/ECC share of new CA certificates jumped"
+ }
+]
