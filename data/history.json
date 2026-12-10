@@ -186,5 +186,27 @@
   "total": 10458,
   "win_ec_pct": 59.4,
   "win_n": 32
+ },
+ {
+  "EC": 1820,
+  "RSA": 8623,
+  "active_EC": 1292,
+  "active_RSA": 3150,
+  "added": 0,
+  "alerts": 0,
+  "base_ec_pct": 34.4,
+  "date": "2026-12-10",
+  "leaf_EC": 1724,
+  "leaf_RSA": 1276,
+  "other": 0,
+  "removed": 0,
+  "roots": 951,
+  "switches": 2,
+  "tls_cert_pq": 0,
+  "tls_kex_pq": 15,
+  "tls_total": 16,
+  "total": 10458,
+  "win_ec_pct": 61.3,
+  "win_n": 31
  }
 ]

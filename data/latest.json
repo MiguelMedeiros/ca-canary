@@ -3,8 +3,8 @@
   "EC": 1292,
   "RSA": 3150
  },
- "added_last_run": 4,
- "added_since_last_run": 5,
+ "added_last_run": 0,
+ "added_since_last_run": 0,
  "by_key": {
   "EC": 1820,
   "RSA": 8623
@@ -38,52 +38,52 @@
   "RSA": 8857
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-09T13:58:16Z",
- "date": "2026-12-09",
+ "checked_at": "2026-12-10T00:10:27Z",
+ "date": "2026-12-10",
  "exotic": {},
  "intermediates": 9507,
  "leaf": {
   "key": {
-   "EC": 1799,
-   "RSA": 1201
+   "EC": 1724,
+   "RSA": 1276
   },
   "n": 3000,
   "orgs": {
    "Amazon": {
-    "EC": 70,
-    "RSA": 107
-   },
-   "DigiCert Inc": {
-    "EC": 1,
-    "RSA": 21
-   },
-   "GoDaddy.com": {
-    "RSA": 21
+    "EC": 127,
+    "RSA": 117
    },
    "Google Trust Services": {
-    "EC": 414,
-    "RSA": 107
+    "EC": 475,
+    "RSA": 174
    },
    "Let's Encrypt": {
-    "EC": 1009,
-    "RSA": 904
+    "EC": 888,
+    "RSA": 791
+   },
+   "Microsoft Corporation": {
+    "RSA": 76
    },
    "SSL Corporation": {
-    "EC": 65,
+    "EC": 46,
     "RSA": 2
    },
    "Sectigo Limited": {
-    "EC": 51,
-    "RSA": 17
+    "EC": 60,
+    "RSA": 36
+   },
+   "TrustAsia Technologies": {
+    "EC": 2,
+    "RSA": 28
    },
    "ZeroSSL GmbH": {
-    "EC": 188,
-    "RSA": 12
+    "EC": 115,
+    "RSA": 6
    }
   },
   "sig": {
-   "ECDSA": 1790,
-   "RSA": 1210
+   "ECDSA": 1721,
+   "RSA": 1279
   }
  },
  "post_quantum": 0,
@@ -96,7 +96,7 @@
   "crtsh_cached": false,
   "crtsh_ok": true,
   "fail_count": 0,
-  "last_ok": "2026-12-09",
+  "last_ok": "2026-12-10",
   "no_pem": 15
  },
  "status": "quiet",
@@ -121,7 +121,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-09T13:58:16Z",
+  "checked_at": "2026-12-10T00:10:27Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -368,16 +368,16 @@
  "window": {
   "baseline": {
    "EC": 52,
-   "RSA": 98
+   "RSA": 99
   },
   "baseline_days": 90,
-  "baseline_ec_pct": 34.7,
+  "baseline_ec_pct": 34.4,
   "days": 7,
   "new": {
    "EC": 19,
-   "RSA": 13
+   "RSA": 12
   },
-  "new_ec_pct": 59.4,
+  "new_ec_pct": 61.3,
   "owner_switches": [
    {
     "from": "RSA",
