@@ -1,17 +1,17 @@
 {
  "active_by_key": {
-  "EC": 1293,
+  "EC": 1294,
   "RSA": 3150
  },
  "added_last_run": 1,
- "added_since_last_run": 1,
+ "added_since_last_run": 2,
  "by_key": {
-  "EC": 1821,
+  "EC": 1822,
   "RSA": 8623
  },
  "by_key_detail": {
   "EC-P256": 661,
-  "EC-P384": 1133,
+  "EC-P384": 1134,
   "EC-P521": 27,
   "RSA-1024": 82,
   "RSA-2045": 2,
@@ -24,7 +24,7 @@
  "by_sig": {
   "RSA-PSS": 7,
   "ecdsa-SHA256": 151,
-  "ecdsa-SHA384": 1401,
+  "ecdsa-SHA384": 1402,
   "ecdsa-SHA512": 35,
   "md2RSA": 11,
   "md5RSA": 40,
@@ -34,56 +34,56 @@
   "sha512RSA": 306
  },
  "by_sig_family": {
-  "ECDSA": 1587,
+  "ECDSA": 1588,
   "RSA": 8857
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-10T15:40:33Z",
+ "checked_at": "2026-12-10T15:56:11Z",
  "date": "2026-12-10",
  "exotic": {},
- "intermediates": 9508,
+ "intermediates": 9509,
  "leaf": {
   "key": {
-   "EC": 1799,
-   "RSA": 1201
+   "EC": 1724,
+   "RSA": 1276
   },
   "n": 3000,
   "orgs": {
    "Amazon": {
-    "EC": 70,
-    "RSA": 107
-   },
-   "DigiCert Inc": {
-    "EC": 1,
-    "RSA": 21
-   },
-   "GoDaddy.com": {
-    "RSA": 21
+    "EC": 127,
+    "RSA": 117
    },
    "Google Trust Services": {
-    "EC": 414,
-    "RSA": 107
+    "EC": 475,
+    "RSA": 174
    },
    "Let's Encrypt": {
-    "EC": 1009,
-    "RSA": 904
+    "EC": 888,
+    "RSA": 791
+   },
+   "Microsoft Corporation": {
+    "RSA": 76
    },
    "SSL Corporation": {
-    "EC": 65,
+    "EC": 46,
     "RSA": 2
    },
    "Sectigo Limited": {
-    "EC": 51,
-    "RSA": 17
+    "EC": 60,
+    "RSA": 36
+   },
+   "TrustAsia Technologies": {
+    "EC": 2,
+    "RSA": 28
    },
    "ZeroSSL GmbH": {
-    "EC": 188,
-    "RSA": 12
+    "EC": 115,
+    "RSA": 6
    }
   },
   "sig": {
-   "ECDSA": 1790,
-   "RSA": 1210
+   "ECDSA": 1721,
+   "RSA": 1279
   }
  },
  "post_quantum": 0,
@@ -93,6 +93,13 @@
    "details": [],
    "rule": "c",
    "text": "(c) mix de chave em certs de CA novos: RSA 38% / ECC 62% nos ultimos 7d (n=32, 4 donos) vs RSA 66% / ECC 34% nos 90d anteriores (n=151); limiar 20pp",
+   "title": "RSA/ECC share of new CA certificates jumped"
+  },
+  {
+   "date": "2026-12-10",
+   "details": [],
+   "rule": "c",
+   "text": "(c) mix de chave em certs de CA novos: RSA 36% / ECC 64% nos ultimos 7d (n=33, 4 donos) vs RSA 66% / ECC 34% nos 90d anteriores (n=151); limiar 20pp",
    "title": "RSA/ECC share of new CA certificates jumped"
   }
  ],
@@ -129,7 +136,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-10T15:40:33Z",
+  "checked_at": "2026-12-10T15:56:11Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -372,7 +379,7 @@
    "owner": "NAVER Cloud Trust Services"
   }
  ],
- "total": 10459,
+ "total": 10460,
  "window": {
   "baseline": {
    "EC": 52,
@@ -382,10 +389,10 @@
   "baseline_ec_pct": 34.4,
   "days": 7,
   "new": {
-   "EC": 20,
+   "EC": 21,
    "RSA": 12
   },
-  "new_ec_pct": 62.5,
+  "new_ec_pct": 63.6,
   "owner_switches": [
    {
     "from": "RSA",
@@ -395,7 +402,7 @@
    },
    {
     "from": "RSA",
-    "n": 1,
+    "n": 2,
     "owner": "SSL.com",
     "to": "EC"
    },
@@ -411,15 +418,15 @@
     "baseline_pct": 65.6,
     "family": "RSA",
     "owners": 4,
-    "window_pct": 37.5,
-    "z": 3.3
+    "window_pct": 36.4,
+    "z": 3.5
    },
    {
     "baseline_pct": 34.4,
     "family": "EC",
     "owners": 4,
-    "window_pct": 62.5,
-    "z": 3.3
+    "window_pct": 63.6,
+    "z": 3.5
    }
   ]
  },
@@ -611,7 +618,7 @@
    "year": 2025
   },
   {
-   "EC": 250,
+   "EC": 251,
    "RSA": 388,
    "other": 0,
    "year": 2026
