@@ -278,14 +278,14 @@ def pack(tmp):
 
 
 def parse_alerts(lines, today):
-    """watch.py prints pt-BR lines; group them per rule."""
+    """watch.py prints English lines; group them per rule."""
     out, cur = [], None
     for l in lines:
         s = l.strip()
         rule = None
         if s[:3] in ("(a)", "(b)", "(c)"):
             rule = s[1]
-        elif "falhou" in s and "fonte" in s:
+        elif "CCADB source failed" in s:
             rule = "d"
         if rule:
             cur = {"date": today, "rule": rule, "title": RULE_TITLES[rule], "text": s, "details": []}

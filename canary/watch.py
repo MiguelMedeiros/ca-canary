@@ -3,7 +3,7 @@
 
 Watches the public-key / signature algorithms of every CA certificate (roots +
 intermediates) disclosed in Mozilla/Microsoft/Google/Apple's CCADB and prints a
-short pt-BR alert ONLY when something notable happens. Silence = nothing to say.
+short English alert ONLY when something notable happens. Silence = nothing to say.
 
 Sources (public, no auth):
   * CCADB AllCertificateRecordsCSVFormatV5   (owner, name, fingerprint, dates)
@@ -453,11 +453,11 @@ def check_rules(seen, new_fps, today, status):
            if seen[fp].get("kf") not in CLASSIC + ("?",) or seen[fp].get("sf") not in ("RSA", "ECDSA", "?")]
     if exo:
         pq = any(s["kf"] == "PQ" or s["sf"] == "PQ" for _, s in exo)
-        alerts.append("(a) %d cert(s) de CA novo(s) com algoritmo %s:" % (len(exo), "PÓS-QUÂNTICO" if pq else "fora de RSA/ECC"))
+        alerts.append("(a) %d new CA cert(s) with a %s algorithm:" % (len(exo), "POST-QUANTUM" if pq else "non-RSA/ECC"))
         for _, s in exo[:3]:
-            alerts.append("  - %s | %s | chave %s, assin. %s" % (s["o"][:40], s["n"][:45], s["kd"], s["sd"]))
+            alerts.append("  - %s | %s | key %s, sig. %s" % (s["o"][:40], s["n"][:45], s["kd"], s["sd"]))
         if len(exo) > 3:
-            alerts.append("  - +%d outros" % (len(exo) - 3))
+            alerts.append("  - +%d more" % (len(exo) - 3))
     win, base, wl = window_stats(seen, today)
     cd = status.setdefault("cooldown", {})
     t = _d(today)
@@ -473,15 +473,15 @@ def check_rules(seen, new_fps, today, status):
     sw = owner_switches(seen, today, wl)
     if len(sw) >= OWNER_SWITCH_N and cooled("b", len(sw)):
         names = ", ".join("%s %s->%s" % (o[:22], d_, n_) for o, d_, n_, _ in sw[:5])
-        alerts.append("(b) %d donos de CA trocaram de algoritmo de chave em %dd (limiar %d): %s%s"
+        alerts.append("(b) %d CA owners switched key algorithm in %dd (threshold %d): %s%s"
                       % (len(sw), WINDOW_DAYS, OWNER_SWITCH_N, names, " ..." if len(sw) > 5 else ""))
     # (c) RSA / EC share shift
     shifts = share_shifts(win, base, wl)
     if shifts:
         _, _, _, nw, nb, z, no = shifts[0]
         if cooled("c", round(max(abs(s[1] - s[2]) for s in shifts))):
-            alerts.append("(c) mix de chave em certs de CA novos: RSA %.0f%% / ECC %.0f%% nos ultimos %dd (n=%d, %d donos)"
-                          " vs RSA %.0f%% / ECC %.0f%% nos %dd anteriores (n=%d); limiar %.0fpp"
+            alerts.append("(c) key mix of new CA certs: RSA %.0f%% / ECC %.0f%% in the last %dd (n=%d, %d owners)"
+                          " vs RSA %.0f%% / ECC %.0f%% in the previous %dd (n=%d); threshold %.0fpp"
                           % (_pct(win, "RSA"), _pct(win, "EC"), WINDOW_DAYS, nw, no,
                              _pct(base, "RSA"), _pct(base, "EC"), BASELINE_DAYS, nb, SHARE_SHIFT_PP))
     return alerts
@@ -525,7 +525,7 @@ def run(state, today, rec_fetch=fetch_records, pem_fetch=fetch_pems, leaf_fetch=
         _log(state, "FAIL #%d %s" % (status["fail_count"], str(e)[:200]))
         n = status["fail_count"]
         if n == FAIL_ALERT_AFTER or (n > FAIL_ALERT_AFTER and (n - FAIL_ALERT_AFTER) % 36 == 0):
-            return ["Canario CA: a fonte CCADB falhou %d execucoes seguidas (ultimo erro: %s) - vigilancia cega."
+            return ["CA canary: the CCADB source failed %d runs in a row (last error: %s) - watching blind."
                     % (n, str(e)[:90])]
         return []
     status["fail_count"] = 0
@@ -574,7 +574,7 @@ def run(state, today, rec_fetch=fetch_records, pem_fetch=fetch_pems, leaf_fetch=
             known = set(status.get("leaf_algs", []))
             odd = [k for k in fresh_leaf["key"] if k not in ("RSA", "EC") and k not in known]
             if odd:
-                out.append("(a) amostra CT de folhas (crt.sh, %d certs) tem chave nova: %s"
+                out.append("(a) CT leaf sample (crt.sh, %d certs) has a new key type: %s"
                            % (fresh_leaf["n"], ", ".join("%s=%d" % (k, fresh_leaf["key"][k]) for k in odd)))
             status["leaf_algs"] = sorted(known | set(fresh_leaf["key"]))
         _log(state, "run %s: %d certs, +%d novos, -%d removidos, %d sem PEM, alertas=%d"
@@ -594,8 +594,8 @@ def run(state, today, rec_fetch=fetch_records, pem_fetch=fetch_pems, leaf_fetch=
     status["last_ok"] = today
     _save(p_status, status)
     if out:
-        out.insert(0, "Canario CA (gato no telhado?) %s - mudancas nos algoritmos de certificados de CA:" % today)
-        out.append("Fonte: CCADB (ccadb.org, roots+intermediarios publicos)%s." % (" + crt.sh" if any("crt.sh" in l for l in out) else ""))
+        out.insert(0, "CA canary (cat on the roof?) %s - changes in CA certificate algorithms:" % today)
+        out.append("Source: CCADB (ccadb.org, public roots+intermediates)%s." % (" + crt.sh" if any("crt.sh" in l for l in out) else ""))
     return out
 
 
@@ -773,13 +773,13 @@ def selftest():
         scenario("quiet (2 RSA novos de donos RSA)", [mk("Owner01", "RSA", nd), mk("Owner02", "RSA", nd)]),
         scenario("quiet (1 dono solta lote de 15 ECC: (c) barrado pelo gate de donos)",
                  [mk("Owner26", "EC", nd) for _ in range(15)] + [mk("Owner01", "RSA", nd)]),
-        scenario("(a) cert ML-DSA-65 novo", [mk("Owner03", "MLDSA", nd)] + [mk("Owner04", "RSA", nd)], expect=["(a)", "ML-DSA-65", "PÓS-QUÂNTICO"]),
+        scenario("(a) cert ML-DSA-65 novo", [mk("Owner03", "MLDSA", nd)] + [mk("Owner04", "RSA", nd)], expect=["(a)", "ML-DSA-65", "POST-QUANTUM"]),
         scenario("(b) 5 donos RSA passam a emitir ECC", [mk("Owner%02d" % i, "EC", nd) for i in range(5, 10)]
-                 + [mk("Owner%02d" % (10 + i % 10), "RSA", nd) for i in range(25)], expect=["(b) 5 donos"]),
+                 + [mk("Owner%02d" % (10 + i % 10), "RSA", nd) for i in range(25)], expect=["(b) 5 CA owners"]),
         scenario("(c) salto de ECC sem troca de dono", [mk("Owner%02d" % (25 + i % 5), "EC", nd) for i in range(15)]
-                 + [mk("Owner01", "RSA", nd)], expect=["(c) mix", "ECC 94%"]),
+                 + [mk("Owner01", "RSA", nd)], expect=["(c) key mix", "ECC 94%"]),
         scenario("(d) %d falhas seguidas da fonte" % FAIL_ALERT_AFTER, [], fail_runs=FAIL_ALERT_AFTER,
-                 expect=["falhou %d execucoes" % FAIL_ALERT_AFTER]),
+                 expect=["failed %d runs" % FAIL_ALERT_AFTER]),
     ]
     # same-day repeated runs preserve cumulative added certs without re-alerting
     d_intra = tempfile.mkdtemp(prefix="caw-intraday-", dir=os.environ.get("TMPDIR"))
