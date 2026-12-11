@@ -83,8 +83,16 @@
     if (L.status === "alert") {
       box.classList.add("alert");
       $("status-title").textContent = "Alert: the cat may be on the roof";
-      $("status-sub").textContent = `${alerts.length} rule${alerts.length > 1 ? "s" : ""} fired in the last ${L.thresholds.window_days} days. Look closely before panicking: see the alert log below.`;
-      $("status-alerts").innerHTML = alerts.map((a) => `<li><b>(${a.rule}) ${esc(a.title)}</b> · ${esc(a.date)}</li>`).join("");
+      const byRule = new Map();
+      alerts.forEach((a) => {
+        const g = byRule.get(a.rule) || { rule: a.rule, title: a.title, n: 0, last: a.date };
+        g.n += 1;
+        if (a.date > g.last) g.last = a.date;
+        byRule.set(a.rule, g);
+      });
+      const groups = [...byRule.values()];
+      $("status-sub").textContent = `${groups.length} rule${groups.length > 1 ? "s" : ""} fired in the last ${L.thresholds.window_days} days (${alerts.length} alert${alerts.length > 1 ? "s" : ""}). Look closely before panicking: see the alert log below.`;
+      $("status-alerts").innerHTML = groups.map((g) => `<li><b>(${esc(g.rule)}) ${esc(g.title)}</b> · ${g.n > 1 ? `${g.n} alerts, last on ` : ""}${esc(g.last)}</li>`).join("");
     } else {
       $("status-title").textContent = "All quiet: the cat is off the roof";
       const pq = L.post_quantum ? `${fmt(L.post_quantum)} post-quantum CA certificate(s)` : "no post-quantum CA certificates yet";
@@ -291,7 +299,7 @@
     const rules = [
       ["a", "First post-quantum or other non-RSA/ECC CA certificate", `Any new CA certificate whose key or signature is not RSA or ECDSA (ML-DSA, SLH-DSA, FN-DSA, Merkle Tree Certificates / MTC, ML-KEM, composite, Ed25519, GOST…), or a new key type in the CT sample.`, `Fires on the very first one. Today: ${Object.keys(L.exotic).length ? Object.keys(L.exotic).join(", ") : "none seen"}.`, pqOk],
       ["b", "Many CA owners switch key family at once", `At least ${T.owner_switch_n} different CA owners, each with ≥${T.min_owner_history} certificates in the previous ${Math.round(T.dominant_lookback_days / 365)} years, issue most of their new CA certificates in the last ${T.window_days} days with a different key family than the one they used to use.`, `Today: ${w.owner_switches.length} owner(s) switched.`, w.owner_switches.length < T.owner_switch_n],
-      ["c", "Sudden RSA/ECC share jump", `The RSA or ECC share of CA certificates added in the last ${T.window_days} days moves more than ${T.share_shift_pp} percentage points versus the previous ${T.baseline_days} days, the move is statistically strong (binomial z ≥ ${T.min_shift_z}), and the growing family comes from ≥${T.min_shift_owners} distinct owners (one CA dumping a batch does not count).`, `Needs ≥${T.min_window_certs} new certs in the window and ≥${T.min_baseline_certs} in the baseline. Re-alerts are suppressed for ${T.cooldown_days} days unless it gets worse.`, !w.share_shifts.length],
+      ["c", "Sudden RSA/ECC share jump", `The RSA or ECC share of CA certificates added in the last ${T.window_days} days moves more than ${T.share_shift_pp} percentage points versus the previous ${T.baseline_days} days, the move is statistically strong (binomial z ≥ ${T.min_shift_z}), and the growing family comes from ≥${T.min_shift_owners} distinct owners (one CA dumping a batch does not count).`, `Needs ≥${T.min_window_certs} new certs in the window and ≥${T.min_baseline_certs} in the baseline. Re-alerts are suppressed for ${T.cooldown_days} days unless it gets worse, and never more than once per UTC day.`, !w.share_shifts.length],
       ["d", "The watcher goes blind", `The CCADB source fails ${T.fail_alert_after} runs in a row (about 1 hour at 10-minute cadence). crt.sh is optional and never alerts by failing.`, `Today: ${L.source.fail_count} consecutive failure(s).`, L.source.fail_count < T.fail_alert_after],
     ];
     $("rules").innerHTML = rules.map(([k, t, d, s, ok]) => `<li data-k="${k}"><b>${esc(t)} ${pill(k, ok)}</b>${esc(d)}<small>${esc(s)}</small></li>`).join("");

@@ -23,7 +23,7 @@ Every HTTPS connection trusts a chain of CA certificates, and practically all of
 |---|---|---|
 | a | A new CA certificate with a key or signature that is not RSA/ECDSA (post-quantum or anything else), or a new key type in the CT sample | the first one |
 | b | Many CA owners switch key family: the majority of an owner's new CA certs in the window use a different family than its dominant one over the previous 3 years (owner needs ≥3 prior certs) | ≥5 owners in 7 days |
-| c | RSA/ECC share of CA certs added in the last 7 days moves vs the previous 90 days | >20 pp **and** binomial z ≥ 3 **and** ≥4 distinct owners behind the growing family (≥10 certs in window, ≥30 in baseline; 7-day cooldown unless it gets worse) |
+| c | RSA/ECC share of CA certs added in the last 7 days moves vs the previous 90 days | >20 pp **and** binomial z ≥ 3 **and** ≥4 distinct owners behind the growing family (≥10 certs in window, ≥30 in baseline; 7-day cooldown unless it gets worse, at most one alert per UTC day) |
 | d | CCADB fails | 6 runs in a row (~1h; then every 6h) |
 
 Thresholds are at the top of [`canary/watch.py`](canary/watch.py). A backtest over two years of history (`--backtest 730`) fired rule (c) on 8 days (about 3 episodes) and rule (b) on none.

@@ -50,7 +50,7 @@ MIN_SHIFT_OWNERS = 4          # rule (c): growing family must come from >= this 
 MIN_OWNER_HISTORY = 3         # rule (b): owner needs >= this many prior certs
 DOMINANT_LOOKBACK_DAYS = 1095 # rule (b): "previous dominant" = last 3 years before window
 FAIL_ALERT_AFTER = 6          # rule (d): consecutive source failures (~1h at 10m cadence)
-COOLDOWN_DAYS = 7             # re-alert suppression for (b)/(c) unless it gets worse
+COOLDOWN_DAYS = 7             # re-alert suppression for (b)/(c) unless it gets worse (never twice on one UTC day)
 LEAF_SAMPLE = True            # crt.sh leaf sample (needs psql; failures are silent)
 LEAF_SAMPLE_SIZE = 3000
 PEM_MAX_TRIES = 3            # give up on certs whose PEM CCADB doesn't publish
@@ -464,8 +464,11 @@ def check_rules(seen, new_fps, today, status):
 
     def cooled(rule, metric):
         prev = cd.get(rule)
-        if prev and (t - _d(prev["date"])).days < COOLDOWN_DAYS and metric <= prev["metric"]:
-            return False
+        if prev:
+            age = (t - _d(prev["date"])).days
+            # runs are 10 minutes apart: a worsening move re-alerts on a later day, never twice on the same day
+            if age < 1 or (age < COOLDOWN_DAYS and metric <= prev["metric"]):
+                return False
         cd[rule] = {"date": today, "metric": metric}
         return True
 
@@ -793,6 +796,20 @@ def selftest():
     oks.append(ok_intra)
     results.append(("OK  " if ok_intra else "FAIL") + " intraday rerun preserves daily added count without duplicate alert")
     shutil.rmtree(d_intra, ignore_errors=True)
+    # rule (c) getting worse: silent on the same UTC day, re-alerts on the next day
+    d_c = tempfile.mkdtemp(prefix="caw-sameday-", dir=os.environ.get("TMPDIR"))
+    c1 = [mk("Owner%02d" % (25 + i % 5), "EC", nd) for i in range(11)] + [mk("Owner%02d" % i, "RSA", nd) for i in range(1, 4)]
+    c2 = c1 + [mk("Owner26", "EC", nd) for _ in range(4)]
+    c3 = c2 + [mk("Owner27", "EC", nd) for _ in range(6)]
+    pem_c = {r["fp"]: fake_pem(r["_k"], i + 1) for i, r in enumerate(rows + c3)}
+    run_c = lambda day, extra: run(d_c, day.isoformat(), rec_fetch=lambda: rows + extra, pem_fetch=lambda q: pem_c, leaf_fetch=None)  # noqa: E731
+    run_c(base_day, [])
+    out_c1, out_c2 = run_c(nd, c1), run_c(nd, c2)
+    out_c3 = run_c(nd + dt.timedelta(days=1), c3)
+    ok_c = any("(c) key mix" in l for l in out_c1) and not out_c2 and any("(c) key mix" in l for l in out_c3)
+    oks.append(ok_c)
+    results.append(("OK  " if ok_c else "FAIL") + " rule (c) getting worse: once per UTC day, again the next day")
+    shutil.rmtree(d_c, ignore_errors=True)
     # parser sanity on the synthetic DERs
     for k, want in (("RSA", ("RSA", "RSA-2048", "RSA", "sha256RSA")), ("EC", ("EC", "EC-P384", "ECDSA", "ecdsa-SHA384")),
                     ("MLDSA", ("PQ", "ML-DSA-65", "PQ", "ML-DSA-65")), ("MTC", ("PQ", "ML-DSA-44", "PQ", "MTC-proof"))):
