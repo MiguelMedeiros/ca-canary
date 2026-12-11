@@ -19,5 +19,12 @@
   "rule": "c",
   "text": "(c) mix de chave em certs de CA novos: RSA 34% / ECC 66% nos ultimos 7d (n=35, 4 donos) vs RSA 66% / ECC 34% nos 90d anteriores (n=151); limiar 20pp",
   "title": "RSA/ECC share of new CA certificates jumped"
+ },
+ {
+  "date": "2026-12-11",
+  "details": [],
+  "rule": "c",
+  "text": "(c) mix de chave em certs de CA novos: RSA 31% / ECC 69% nos ultimos 7d (n=29, 4 donos) vs RSA 65% / ECC 35% nos 90d anteriores (n=157); limiar 20pp",
+  "title": "RSA/ECC share of new CA certificates jumped"
  }
 ]
