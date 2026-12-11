@@ -210,16 +210,16 @@
   "win_n": 35
  },
  {
-  "EC": 1824,
+  "EC": 1825,
   "RSA": 8623,
   "active_EC": 1296,
-  "active_RSA": 3150,
-  "added": 0,
+  "active_RSA": 3149,
+  "added": 1,
   "alerts": 1,
   "base_ec_pct": 35.0,
   "date": "2026-12-11",
-  "leaf_EC": 1799,
-  "leaf_RSA": 1201,
+  "leaf_EC": 1724,
+  "leaf_RSA": 1276,
   "other": 0,
   "removed": 0,
   "roots": 951,
@@ -227,8 +227,8 @@
   "tls_cert_pq": 0,
   "tls_kex_pq": 15,
   "tls_total": 16,
-  "total": 10462,
-  "win_ec_pct": 69.0,
-  "win_n": 29
+  "total": 10463,
+  "win_ec_pct": 70.0,
+  "win_n": 30
  }
 ]
