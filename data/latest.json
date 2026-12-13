@@ -1,6 +1,6 @@
 {
  "active_by_key": {
-  "EC": 1296,
+  "EC": 1295,
   "RSA": 3149
  },
  "added_last_run": 0,
@@ -38,52 +38,50 @@
   "RSA": 8857
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-12T00:09:36Z",
- "date": "2026-12-12",
+ "checked_at": "2026-12-13T00:09:26Z",
+ "date": "2026-12-13",
  "exotic": {},
  "intermediates": 9512,
  "leaf": {
   "key": {
-   "EC": 1724,
-   "RSA": 1276
+   "EC": 1849,
+   "RSA": 1151
   },
   "n": 3000,
   "orgs": {
    "Amazon": {
-    "EC": 127,
-    "RSA": 117
+    "EC": 27,
+    "RSA": 35
+   },
+   "DigiCert Inc": {
+    "RSA": 14
+   },
+   "GoDaddy.com": {
+    "RSA": 13
    },
    "Google Trust Services": {
-    "EC": 475,
-    "RSA": 174
+    "EC": 383,
+    "RSA": 179
    },
    "Let's Encrypt": {
-    "EC": 888,
-    "RSA": 791
-   },
-   "Microsoft Corporation": {
-    "RSA": 76
+    "EC": 1172,
+    "RSA": 850
    },
    "SSL Corporation": {
-    "EC": 46,
-    "RSA": 2
+    "EC": 68
    },
    "Sectigo Limited": {
-    "EC": 60,
-    "RSA": 36
-   },
-   "TrustAsia Technologies": {
-    "EC": 2,
-    "RSA": 28
+    "EC": 83,
+    "RSA": 18
    },
    "ZeroSSL GmbH": {
-    "EC": 115,
-    "RSA": 6
+    "EC": 104,
+    "RSA": 26
    }
   },
   "sig": {
-   "ECDSA": 1721,
-   "RSA": 1279
+   "ECDSA": 1847,
+   "RSA": 1153
   }
  },
  "post_quantum": 0,
@@ -132,7 +130,7 @@
   "crtsh_cached": false,
   "crtsh_ok": true,
   "fail_count": 0,
-  "last_ok": "2026-12-12",
+  "last_ok": "2026-12-13",
   "no_pem": 15
  },
  "status": "alert",
@@ -157,7 +155,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-12T00:09:36Z",
+  "checked_at": "2026-12-13T00:09:26Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -292,11 +290,11 @@
     "ok": true
    },
    {
-    "cert_key": "RSA-2048",
+    "cert_key": "RSA-3072",
     "cert_kf": "RSA",
-    "cert_sig": "sha256RSA",
+    "cert_sig": "sha384RSA",
     "host": "www.digicert.com",
-    "issuer": "DigiCert Inc",
+    "issuer": "DigiCert, Inc.",
     "kex": "X25519MLKEM768",
     "kex_family": "PQ",
     "name": "DigiCert",
