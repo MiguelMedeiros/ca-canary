@@ -1,17 +1,17 @@
 {
  "active_by_key": {
-  "EC": 1294,
-  "RSA": 3147
+  "EC": 1295,
+  "RSA": 3148
  },
- "added_last_run": 1,
- "added_since_last_run": 1,
+ "added_last_run": 2,
+ "added_since_last_run": 3,
  "by_key": {
-  "EC": 1826,
-  "RSA": 8623
+  "EC": 1827,
+  "RSA": 8624
  },
  "by_key_detail": {
   "EC-P256": 661,
-  "EC-P384": 1138,
+  "EC-P384": 1139,
   "EC-P521": 27,
   "RSA-1024": 82,
   "RSA-2045": 2,
@@ -19,29 +19,29 @@
   "RSA-2047": 7,
   "RSA-2048": 5146,
   "RSA-3072": 466,
-  "RSA-4096": 2915
+  "RSA-4096": 2916
  },
  "by_sig": {
   "RSA-PSS": 7,
   "ecdsa-SHA256": 151,
-  "ecdsa-SHA384": 1406,
+  "ecdsa-SHA384": 1407,
   "ecdsa-SHA512": 35,
   "md2RSA": 11,
   "md5RSA": 40,
   "sha1RSA": 2152,
   "sha256RSA": 4858,
   "sha384RSA": 1483,
-  "sha512RSA": 306
+  "sha512RSA": 307
  },
  "by_sig_family": {
-  "ECDSA": 1592,
-  "RSA": 8857
+  "ECDSA": 1593,
+  "RSA": 8858
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-14T09:38:02Z",
+ "checked_at": "2026-12-14T10:03:01Z",
  "date": "2026-12-14",
  "exotic": {},
- "intermediates": 9513,
+ "intermediates": 9515,
  "leaf": {
   "key": {
    "EC": 1799,
@@ -129,7 +129,7 @@
  "roots": 951,
  "source": {
   "ccadb_ok": true,
-  "crtsh_cached": false,
+  "crtsh_cached": true,
   "crtsh_ok": true,
   "fail_count": 0,
   "last_ok": "2026-12-14",
@@ -157,7 +157,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-14T09:38:02Z",
+  "checked_at": "2026-12-14T10:03:01Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -400,7 +400,7 @@
    "owner": "NAVER Cloud Trust Services"
   }
  ],
- "total": 10464,
+ "total": 10466,
  "window": {
   "baseline": {
    "EC": 57,
@@ -410,10 +410,10 @@
   "baseline_ec_pct": 35.8,
   "days": 7,
   "new": {
-   "EC": 19,
-   "RSA": 9
+   "EC": 20,
+   "RSA": 10
   },
-  "new_ec_pct": 67.9,
+  "new_ec_pct": 66.7,
   "owner_switches": [
    {
     "from": "RSA",
@@ -439,14 +439,14 @@
     "baseline_pct": 64.2,
     "family": "RSA",
     "owners": 4,
-    "window_pct": 32.1,
+    "window_pct": 33.3,
     "z": 3.5
    },
    {
     "baseline_pct": 35.8,
     "family": "EC",
     "owners": 4,
-    "window_pct": 67.9,
+    "window_pct": 66.7,
     "z": 3.5
    }
   ]
@@ -639,8 +639,8 @@
    "year": 2025
   },
   {
-   "EC": 255,
-   "RSA": 388,
+   "EC": 256,
+   "RSA": 389,
    "other": 0,
    "year": 2026
   }
