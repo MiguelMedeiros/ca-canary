@@ -1,13 +1,13 @@
 {
  "active_by_key": {
   "EC": 1297,
-  "RSA": 3150
+  "RSA": 3151
  },
- "added_last_run": 2,
- "added_since_last_run": 3,
+ "added_last_run": 1,
+ "added_since_last_run": 4,
  "by_key": {
   "EC": 1829,
-  "RSA": 8626
+  "RSA": 8627
  },
  "by_key_detail": {
   "EC-P256": 661,
@@ -19,7 +19,7 @@
   "RSA-2047": 7,
   "RSA-2048": 5146,
   "RSA-3072": 466,
-  "RSA-4096": 2918
+  "RSA-4096": 2919
  },
  "by_sig": {
   "RSA-PSS": 7,
@@ -31,17 +31,17 @@
   "sha1RSA": 2152,
   "sha256RSA": 4858,
   "sha384RSA": 1483,
-  "sha512RSA": 309
+  "sha512RSA": 310
  },
  "by_sig_family": {
   "ECDSA": 1595,
-  "RSA": 8860
+  "RSA": 8861
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-15T14:28:28Z",
+ "checked_at": "2026-12-15T14:38:33Z",
  "date": "2026-12-15",
  "exotic": {},
- "intermediates": 9519,
+ "intermediates": 9520,
  "leaf": {
   "key": {
    "EC": 1799,
@@ -157,7 +157,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-15T14:28:28Z",
+  "checked_at": "2026-12-15T14:38:33Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -400,7 +400,7 @@
    "owner": "Global Digital Cybersecurity Authority Co., Ltd. (Formerly Guang Dong Certificate Authority (GDCA))"
   }
  ],
- "total": 10470,
+ "total": 10471,
  "window": {
   "baseline": {
    "EC": 70,
@@ -411,16 +411,10 @@
   "days": 7,
   "new": {
    "EC": 9,
-   "RSA": 8
+   "RSA": 9
   },
-  "new_ec_pct": 52.9,
+  "new_ec_pct": 50.0,
   "owner_switches": [
-   {
-    "from": "RSA",
-    "n": 2,
-    "owner": "D-Trust",
-    "to": "EC"
-   },
    {
     "from": "RSA",
     "n": 4,
@@ -619,7 +613,7 @@
   },
   {
    "EC": 258,
-   "RSA": 391,
+   "RSA": 392,
    "other": 0,
    "year": 2026
   }
