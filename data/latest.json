@@ -1,17 +1,17 @@
 {
  "active_by_key": {
-  "EC": 1295,
+  "EC": 1296,
   "RSA": 3149
  },
- "added_last_run": 0,
- "added_since_last_run": 0,
+ "added_last_run": 1,
+ "added_since_last_run": 1,
  "by_key": {
-  "EC": 1827,
+  "EC": 1828,
   "RSA": 8625
  },
  "by_key_detail": {
   "EC-P256": 661,
-  "EC-P384": 1139,
+  "EC-P384": 1140,
   "EC-P521": 27,
   "RSA-1024": 82,
   "RSA-2045": 2,
@@ -24,7 +24,7 @@
  "by_sig": {
   "RSA-PSS": 7,
   "ecdsa-SHA256": 151,
-  "ecdsa-SHA384": 1407,
+  "ecdsa-SHA384": 1408,
   "ecdsa-SHA512": 35,
   "md2RSA": 11,
   "md5RSA": 40,
@@ -34,15 +34,58 @@
   "sha512RSA": 308
  },
  "by_sig_family": {
-  "ECDSA": 1593,
+  "ECDSA": 1594,
   "RSA": 8859
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-15T00:06:42Z",
+ "checked_at": "2026-12-15T11:07:59Z",
  "date": "2026-12-15",
  "exotic": {},
- "intermediates": 9516,
- "leaf": null,
+ "intermediates": 9517,
+ "leaf": {
+  "key": {
+   "EC": 1799,
+   "RSA": 1201
+  },
+  "n": 3000,
+  "orgs": {
+   "Amazon": {
+    "EC": 70,
+    "RSA": 107
+   },
+   "DigiCert Inc": {
+    "EC": 1,
+    "RSA": 21
+   },
+   "GoDaddy.com": {
+    "RSA": 21
+   },
+   "Google Trust Services": {
+    "EC": 414,
+    "RSA": 107
+   },
+   "Let's Encrypt": {
+    "EC": 1009,
+    "RSA": 904
+   },
+   "SSL Corporation": {
+    "EC": 65,
+    "RSA": 2
+   },
+   "Sectigo Limited": {
+    "EC": 51,
+    "RSA": 17
+   },
+   "ZeroSSL GmbH": {
+    "EC": 188,
+    "RSA": 12
+   }
+  },
+  "sig": {
+   "ECDSA": 1790,
+   "RSA": 1210
+  }
+ },
  "post_quantum": 0,
  "recent_alerts": [
   {
@@ -87,7 +130,7 @@
  "source": {
   "ccadb_ok": true,
   "crtsh_cached": false,
-  "crtsh_ok": false,
+  "crtsh_ok": true,
   "fail_count": 0,
   "last_ok": "2026-12-15",
   "no_pem": 15
@@ -114,7 +157,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-15T00:06:42Z",
+  "checked_at": "2026-12-15T11:07:59Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -130,7 +173,7 @@
    {
     "cert_key": "EC-P256",
     "cert_kf": "EC",
-    "cert_sig": "ecdsa-SHA256",
+    "cert_sig": "sha256RSA",
     "host": "www.google.com",
     "issuer": "Google Trust Services",
     "kex": "X25519MLKEM768",
@@ -357,7 +400,7 @@
    "owner": "Global Digital Cybersecurity Authority Co., Ltd. (Formerly Guang Dong Certificate Authority (GDCA))"
   }
  ],
- "total": 10467,
+ "total": 10468,
  "window": {
   "baseline": {
    "EC": 70,
@@ -367,11 +410,17 @@
   "baseline_ec_pct": 40.9,
   "days": 7,
   "new": {
-   "EC": 7,
+   "EC": 8,
    "RSA": 7
   },
-  "new_ec_pct": 50.0,
+  "new_ec_pct": 53.3,
   "owner_switches": [
+   {
+    "from": "RSA",
+    "n": 1,
+    "owner": "D-Trust",
+    "to": "EC"
+   },
    {
     "from": "RSA",
     "n": 4,
@@ -569,7 +618,7 @@
    "year": 2025
   },
   {
-   "EC": 256,
+   "EC": 257,
    "RSA": 390,
    "other": 0,
    "year": 2026
