@@ -3,8 +3,8 @@
   "EC": 1295,
   "RSA": 3149
  },
- "added_last_run": 1,
- "added_since_last_run": 4,
+ "added_last_run": 0,
+ "added_since_last_run": 0,
  "by_key": {
   "EC": 1827,
   "RSA": 8625
@@ -38,54 +38,11 @@
   "RSA": 8859
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-14T10:18:03Z",
- "date": "2026-12-14",
+ "checked_at": "2026-12-15T00:06:42Z",
+ "date": "2026-12-15",
  "exotic": {},
  "intermediates": 9516,
- "leaf": {
-  "key": {
-   "EC": 1724,
-   "RSA": 1276
-  },
-  "n": 3000,
-  "orgs": {
-   "Amazon": {
-    "EC": 127,
-    "RSA": 117
-   },
-   "Google Trust Services": {
-    "EC": 475,
-    "RSA": 174
-   },
-   "Let's Encrypt": {
-    "EC": 888,
-    "RSA": 791
-   },
-   "Microsoft Corporation": {
-    "RSA": 76
-   },
-   "SSL Corporation": {
-    "EC": 46,
-    "RSA": 2
-   },
-   "Sectigo Limited": {
-    "EC": 60,
-    "RSA": 36
-   },
-   "TrustAsia Technologies": {
-    "EC": 2,
-    "RSA": 28
-   },
-   "ZeroSSL GmbH": {
-    "EC": 115,
-    "RSA": 6
-   }
-  },
-  "sig": {
-   "ECDSA": 1721,
-   "RSA": 1279
-  }
- },
+ "leaf": null,
  "post_quantum": 0,
  "recent_alerts": [
   {
@@ -130,9 +87,9 @@
  "source": {
   "ccadb_ok": true,
   "crtsh_cached": false,
-  "crtsh_ok": true,
+  "crtsh_ok": false,
   "fail_count": 0,
-  "last_ok": "2026-12-14",
+  "last_ok": "2026-12-15",
   "no_pem": 15
  },
  "status": "alert",
@@ -157,7 +114,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-14T10:18:03Z",
+  "checked_at": "2026-12-15T00:06:42Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -362,7 +319,7 @@
   {
    "keys": {
     "EC": 9,
-    "RSA": 16
+    "RSA": 11
    },
    "owner": "GlobalSign nv-sa"
   },
@@ -388,68 +345,41 @@
   },
   {
    "keys": {
-    "RSA": 7
-   },
-   "owner": "Asseco Data Systems S.A."
-  },
-  {
-   "keys": {
     "EC": 2,
     "RSA": 4
    },
    "owner": "NAVER Cloud Trust Services"
+  },
+  {
+   "keys": {
+    "RSA": 6
+   },
+   "owner": "Global Digital Cybersecurity Authority Co., Ltd. (Formerly Guang Dong Certificate Authority (GDCA))"
   }
  ],
  "total": 10467,
  "window": {
   "baseline": {
-   "EC": 57,
-   "RSA": 102
+   "EC": 70,
+   "RSA": 101
   },
   "baseline_days": 90,
-  "baseline_ec_pct": 35.8,
+  "baseline_ec_pct": 40.9,
   "days": 7,
   "new": {
-   "EC": 20,
-   "RSA": 11
+   "EC": 7,
+   "RSA": 7
   },
-  "new_ec_pct": 64.5,
+  "new_ec_pct": 50.0,
   "owner_switches": [
-   {
-    "from": "RSA",
-    "n": 4,
-    "owner": "OISTE",
-    "to": "EC"
-   },
    {
     "from": "RSA",
     "n": 4,
     "owner": "SSL.com",
     "to": "EC"
-   },
-   {
-    "from": "RSA",
-    "n": 10,
-    "owner": "Sectigo",
-    "to": "EC"
    }
   ],
-  "share_shifts": [
-   {
-    "baseline_pct": 64.2,
-    "family": "RSA",
-    "owners": 4,
-    "window_pct": 35.5,
-    "z": 3.3
-   },
-   {
-    "baseline_pct": 35.8,
-    "family": "EC",
-    "owners": 4,
-    "window_pct": 64.5,
-    "z": 3.3
-   }
-  ]
+  "share_shifts": []
  },
  "years": [
   {
