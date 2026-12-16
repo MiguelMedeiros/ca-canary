@@ -1,13 +1,13 @@
 {
  "active_by_key": {
   "EC": 1302,
-  "RSA": 3155
+  "RSA": 3157
  },
- "added_last_run": 4,
- "added_since_last_run": 9,
+ "added_last_run": 2,
+ "added_since_last_run": 11,
  "by_key": {
   "EC": 1834,
-  "RSA": 8631
+  "RSA": 8633
  },
  "by_key_detail": {
   "EC-P256": 661,
@@ -19,7 +19,7 @@
   "RSA-2047": 7,
   "RSA-2048": 5146,
   "RSA-3072": 466,
-  "RSA-4096": 2923
+  "RSA-4096": 2925
  },
  "by_sig": {
   "RSA-PSS": 7,
@@ -30,60 +30,58 @@
   "md5RSA": 40,
   "sha1RSA": 2152,
   "sha256RSA": 4859,
-  "sha384RSA": 1486,
+  "sha384RSA": 1488,
   "sha512RSA": 310
  },
  "by_sig_family": {
   "ECDSA": 1600,
-  "RSA": 8865
+  "RSA": 8867
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-16T21:12:24Z",
+ "checked_at": "2026-12-16T21:27:23Z",
  "date": "2026-12-16",
  "exotic": {},
- "intermediates": 9529,
+ "intermediates": 9531,
  "leaf": {
   "key": {
-   "EC": 1724,
-   "RSA": 1276
+   "EC": 1849,
+   "RSA": 1151
   },
   "n": 3000,
   "orgs": {
    "Amazon": {
-    "EC": 127,
-    "RSA": 117
+    "EC": 27,
+    "RSA": 35
+   },
+   "DigiCert Inc": {
+    "RSA": 14
+   },
+   "GoDaddy.com": {
+    "RSA": 13
    },
    "Google Trust Services": {
-    "EC": 475,
-    "RSA": 174
+    "EC": 383,
+    "RSA": 179
    },
    "Let's Encrypt": {
-    "EC": 888,
-    "RSA": 791
-   },
-   "Microsoft Corporation": {
-    "RSA": 76
+    "EC": 1172,
+    "RSA": 850
    },
    "SSL Corporation": {
-    "EC": 46,
-    "RSA": 2
+    "EC": 68
    },
    "Sectigo Limited": {
-    "EC": 60,
-    "RSA": 36
-   },
-   "TrustAsia Technologies": {
-    "EC": 2,
-    "RSA": 28
+    "EC": 83,
+    "RSA": 18
    },
    "ZeroSSL GmbH": {
-    "EC": 115,
-    "RSA": 6
+    "EC": 104,
+    "RSA": 26
    }
   },
   "sig": {
-   "ECDSA": 1721,
-   "RSA": 1279
+   "ECDSA": 1847,
+   "RSA": 1153
   }
  },
  "post_quantum": 0,
@@ -157,7 +155,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-16T21:12:24Z",
+  "checked_at": "2026-12-16T21:27:23Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -389,7 +387,7 @@
   {
    "keys": {
     "EC": 5,
-    "RSA": 3
+    "RSA": 5
    },
    "owner": "Google Trust Services LLC"
   },
@@ -401,7 +399,7 @@
    "owner": "NAVER Cloud Trust Services"
   }
  ],
- "total": 10480,
+ "total": 10482,
  "window": {
   "baseline": {
    "EC": 70,
@@ -412,9 +410,9 @@
   "days": 7,
   "new": {
    "EC": 14,
-   "RSA": 8
+   "RSA": 10
   },
-  "new_ec_pct": 63.6,
+  "new_ec_pct": 58.3,
   "owner_switches": [
    {
     "from": "RSA",
@@ -614,7 +612,7 @@
   },
   {
    "EC": 263,
-   "RSA": 396,
+   "RSA": 398,
    "other": 0,
    "year": 2026
   }
