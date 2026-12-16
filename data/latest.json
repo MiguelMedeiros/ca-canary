@@ -1,13 +1,13 @@
 {
  "active_by_key": {
   "EC": 1297,
-  "RSA": 3151
+  "RSA": 3152
  },
- "added_last_run": 0,
- "added_since_last_run": 0,
+ "added_last_run": 1,
+ "added_since_last_run": 1,
  "by_key": {
   "EC": 1829,
-  "RSA": 8627
+  "RSA": 8628
  },
  "by_key_detail": {
   "EC-P256": 661,
@@ -19,7 +19,7 @@
   "RSA-2047": 7,
   "RSA-2048": 5146,
   "RSA-3072": 466,
-  "RSA-4096": 2919
+  "RSA-4096": 2920
  },
  "by_sig": {
   "RSA-PSS": 7,
@@ -29,61 +29,59 @@
   "md2RSA": 11,
   "md5RSA": 40,
   "sha1RSA": 2152,
-  "sha256RSA": 4858,
+  "sha256RSA": 4859,
   "sha384RSA": 1483,
   "sha512RSA": 310
  },
  "by_sig_family": {
   "ECDSA": 1595,
-  "RSA": 8861
+  "RSA": 8862
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-16T00:04:03Z",
+ "checked_at": "2026-12-16T08:10:29Z",
  "date": "2026-12-16",
  "exotic": {},
- "intermediates": 9520,
+ "intermediates": 9521,
  "leaf": {
   "key": {
-   "EC": 1799,
-   "RSA": 1201
+   "EC": 1849,
+   "RSA": 1151
   },
   "n": 3000,
   "orgs": {
    "Amazon": {
-    "EC": 70,
-    "RSA": 107
+    "EC": 27,
+    "RSA": 35
    },
    "DigiCert Inc": {
-    "EC": 1,
-    "RSA": 21
+    "RSA": 14
    },
    "GoDaddy.com": {
-    "RSA": 21
+    "RSA": 13
    },
    "Google Trust Services": {
-    "EC": 414,
-    "RSA": 107
+    "EC": 383,
+    "RSA": 179
    },
    "Let's Encrypt": {
-    "EC": 1009,
-    "RSA": 904
+    "EC": 1172,
+    "RSA": 850
    },
    "SSL Corporation": {
-    "EC": 65,
-    "RSA": 2
+    "EC": 68
    },
    "Sectigo Limited": {
-    "EC": 51,
-    "RSA": 17
+    "EC": 83,
+    "RSA": 18
    },
    "ZeroSSL GmbH": {
-    "EC": 188,
-    "RSA": 12
+    "EC": 104,
+    "RSA": 26
    }
   },
   "sig": {
-   "ECDSA": 1790,
-   "RSA": 1210
+   "ECDSA": 1847,
+   "RSA": 1153
   }
  },
  "post_quantum": 0,
@@ -157,7 +155,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-16T00:04:03Z",
+  "checked_at": "2026-12-16T08:10:29Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -400,7 +398,7 @@
    "owner": "Global Digital Cybersecurity Authority Co., Ltd. (Formerly Guang Dong Certificate Authority (GDCA))"
   }
  ],
- "total": 10471,
+ "total": 10472,
  "window": {
   "baseline": {
    "EC": 70,
@@ -411,9 +409,9 @@
   "days": 7,
   "new": {
    "EC": 9,
-   "RSA": 4
+   "RSA": 5
   },
-  "new_ec_pct": 69.2,
+  "new_ec_pct": 64.3,
   "owner_switches": [
    {
     "from": "RSA",
@@ -613,7 +611,7 @@
   },
   {
    "EC": 258,
-   "RSA": 392,
+   "RSA": 393,
    "other": 0,
    "year": 2026
   }
