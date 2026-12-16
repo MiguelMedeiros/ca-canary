@@ -1,17 +1,17 @@
 {
  "active_by_key": {
-  "EC": 1297,
+  "EC": 1300,
   "RSA": 3153
  },
- "added_last_run": 1,
- "added_since_last_run": 2,
+ "added_last_run": 3,
+ "added_since_last_run": 5,
  "by_key": {
-  "EC": 1829,
+  "EC": 1832,
   "RSA": 8629
  },
  "by_key_detail": {
   "EC-P256": 661,
-  "EC-P384": 1141,
+  "EC-P384": 1144,
   "EC-P521": 27,
   "RSA-1024": 82,
   "RSA-2045": 2,
@@ -24,7 +24,7 @@
  "by_sig": {
   "RSA-PSS": 7,
   "ecdsa-SHA256": 151,
-  "ecdsa-SHA384": 1409,
+  "ecdsa-SHA384": 1412,
   "ecdsa-SHA512": 35,
   "md2RSA": 11,
   "md5RSA": 40,
@@ -34,14 +34,14 @@
   "sha512RSA": 310
  },
  "by_sig_family": {
-  "ECDSA": 1595,
+  "ECDSA": 1598,
   "RSA": 8863
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-16T20:42:42Z",
+ "checked_at": "2026-12-16T20:57:13Z",
  "date": "2026-12-16",
  "exotic": {},
- "intermediates": 9522,
+ "intermediates": 9525,
  "leaf": {
   "key": {
    "EC": 1849,
@@ -127,7 +127,7 @@
  "roots": 951,
  "source": {
   "ccadb_ok": true,
-  "crtsh_cached": true,
+  "crtsh_cached": false,
   "crtsh_ok": true,
   "fail_count": 0,
   "last_ok": "2026-12-16",
@@ -155,7 +155,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-16T20:42:42Z",
+  "checked_at": "2026-12-16T20:57:13Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -398,7 +398,7 @@
    "owner": "Global Digital Cybersecurity Authority Co., Ltd. (Formerly Guang Dong Certificate Authority (GDCA))"
   }
  ],
- "total": 10473,
+ "total": 10476,
  "window": {
   "baseline": {
    "EC": 70,
@@ -408,17 +408,11 @@
   "baseline_ec_pct": 40.0,
   "days": 7,
   "new": {
-   "EC": 9,
+   "EC": 12,
    "RSA": 6
   },
-  "new_ec_pct": 60.0,
+  "new_ec_pct": 66.7,
   "owner_switches": [
-   {
-    "from": "EC",
-    "n": 1,
-    "owner": "Google Trust Services LLC",
-    "to": "RSA"
-   },
    {
     "from": "RSA",
     "n": 4,
@@ -616,7 +610,7 @@
    "year": 2025
   },
   {
-   "EC": 258,
+   "EC": 261,
    "RSA": 394,
    "other": 0,
    "year": 2026
