@@ -3,8 +3,8 @@
   "EC": 1302,
   "RSA": 3157
  },
- "added_last_run": 2,
- "added_since_last_run": 11,
+ "added_last_run": 0,
+ "added_since_last_run": 0,
  "by_key": {
   "EC": 1834,
   "RSA": 8633
@@ -38,8 +38,8 @@
   "RSA": 8867
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-16T21:27:23Z",
- "date": "2026-12-16",
+ "checked_at": "2026-12-17T00:08:01Z",
+ "date": "2026-12-17",
  "exotic": {},
  "intermediates": 9531,
  "leaf": {
@@ -87,27 +87,6 @@
  "post_quantum": 0,
  "recent_alerts": [
   {
-   "date": "2026-12-10",
-   "details": [],
-   "rule": "c",
-   "text": "(c) key mix of new CA certs: RSA 38% / ECC 62% in the last 7d (n=32, 4 owners) vs RSA 66% / ECC 34% in the previous 90d (n=151); threshold 20pp",
-   "title": "RSA/ECC share of new CA certificates jumped"
-  },
-  {
-   "date": "2026-12-10",
-   "details": [],
-   "rule": "c",
-   "text": "(c) key mix of new CA certs: RSA 36% / ECC 64% in the last 7d (n=33, 4 owners) vs RSA 66% / ECC 34% in the previous 90d (n=151); threshold 20pp",
-   "title": "RSA/ECC share of new CA certificates jumped"
-  },
-  {
-   "date": "2026-12-10",
-   "details": [],
-   "rule": "c",
-   "text": "(c) key mix of new CA certs: RSA 34% / ECC 66% in the last 7d (n=35, 4 owners) vs RSA 66% / ECC 34% in the previous 90d (n=151); threshold 20pp",
-   "title": "RSA/ECC share of new CA certificates jumped"
-  },
-  {
    "date": "2026-12-11",
    "details": [],
    "rule": "c",
@@ -130,7 +109,7 @@
   "crtsh_cached": false,
   "crtsh_ok": true,
   "fail_count": 0,
-  "last_ok": "2026-12-16",
+  "last_ok": "2026-12-17",
   "no_pem": 15
  },
  "status": "alert",
@@ -155,7 +134,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-16T21:27:23Z",
+  "checked_at": "2026-12-17T00:08:01Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -402,25 +381,18 @@
  "total": 10482,
  "window": {
   "baseline": {
-   "EC": 70,
+   "EC": 74,
    "RSA": 105
   },
   "baseline_days": 90,
-  "baseline_ec_pct": 40.0,
+  "baseline_ec_pct": 41.3,
   "days": 7,
   "new": {
-   "EC": 14,
+   "EC": 10,
    "RSA": 10
   },
-  "new_ec_pct": 58.3,
-  "owner_switches": [
-   {
-    "from": "RSA",
-    "n": 4,
-    "owner": "SSL.com",
-    "to": "EC"
-   }
-  ],
+  "new_ec_pct": 50.0,
+  "owner_switches": [],
   "share_shifts": []
  },
  "years": [
