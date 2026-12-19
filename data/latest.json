@@ -38,21 +38,13 @@
   "RSA": 8868
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-18T00:11:22Z",
- "date": "2026-12-18",
+ "checked_at": "2026-12-19T00:12:33Z",
+ "date": "2026-12-19",
  "exotic": {},
  "intermediates": 9533,
  "leaf": null,
  "post_quantum": 0,
- "recent_alerts": [
-  {
-   "date": "2026-12-12",
-   "details": [],
-   "rule": "c",
-   "text": "(c) key mix of new CA certs: RSA 30% / ECC 70% in the last 7d (n=30, 4 owners) vs RSA 65% / ECC 35% in the previous 90d (n=157); threshold 20pp",
-   "title": "RSA/ECC share of new CA certificates jumped"
-  }
- ],
+ "recent_alerts": [],
  "removed_last_run": 0,
  "removed_since_last_run": 0,
  "roots": 951,
@@ -61,10 +53,10 @@
   "crtsh_cached": false,
   "crtsh_ok": false,
   "fail_count": 0,
-  "last_ok": "2026-12-18",
+  "last_ok": "2026-12-19",
   "no_pem": 15
  },
- "status": "alert",
+ "status": "quiet",
  "thresholds": {
   "baseline_days": 90,
   "cooldown_days": 7,
@@ -86,7 +78,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-18T00:11:22Z",
+  "checked_at": "2026-12-19T00:12:33Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
