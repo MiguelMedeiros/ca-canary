@@ -1,7 +1,7 @@
 {
  "active_by_key": {
   "EC": 1303,
-  "RSA": 3158
+  "RSA": 3156
  },
  "added_last_run": 0,
  "added_since_last_run": 0,
@@ -38,11 +38,54 @@
   "RSA": 8868
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-19T00:12:33Z",
- "date": "2026-12-19",
+ "checked_at": "2026-12-20T00:13:12Z",
+ "date": "2026-12-20",
  "exotic": {},
  "intermediates": 9533,
- "leaf": null,
+ "leaf": {
+  "key": {
+   "EC": 1724,
+   "RSA": 1276
+  },
+  "n": 3000,
+  "orgs": {
+   "Amazon": {
+    "EC": 127,
+    "RSA": 117
+   },
+   "Google Trust Services": {
+    "EC": 475,
+    "RSA": 174
+   },
+   "Let's Encrypt": {
+    "EC": 888,
+    "RSA": 791
+   },
+   "Microsoft Corporation": {
+    "RSA": 76
+   },
+   "SSL Corporation": {
+    "EC": 46,
+    "RSA": 2
+   },
+   "Sectigo Limited": {
+    "EC": 60,
+    "RSA": 36
+   },
+   "TrustAsia Technologies": {
+    "EC": 2,
+    "RSA": 28
+   },
+   "ZeroSSL GmbH": {
+    "EC": 115,
+    "RSA": 6
+   }
+  },
+  "sig": {
+   "ECDSA": 1721,
+   "RSA": 1279
+  }
+ },
  "post_quantum": 0,
  "recent_alerts": [],
  "removed_last_run": 0,
@@ -51,9 +94,9 @@
  "source": {
   "ccadb_ok": true,
   "crtsh_cached": false,
-  "crtsh_ok": false,
+  "crtsh_ok": true,
   "fail_count": 0,
-  "last_ok": "2026-12-19",
+  "last_ok": "2026-12-20",
   "no_pem": 15
  },
  "status": "quiet",
@@ -78,7 +121,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-19T00:12:33Z",
+  "checked_at": "2026-12-20T00:13:12Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
