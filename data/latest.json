@@ -38,8 +38,8 @@
   "RSA": 8868
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-21T00:08:52Z",
- "date": "2026-12-21",
+ "checked_at": "2026-12-22T00:14:39Z",
+ "date": "2026-12-22",
  "exotic": {},
  "intermediates": 9533,
  "leaf": null,
@@ -53,7 +53,7 @@
   "crtsh_cached": false,
   "crtsh_ok": false,
   "fail_count": 0,
-  "last_ok": "2026-12-21",
+  "last_ok": "2026-12-22",
   "no_pem": 15
  },
  "status": "quiet",
@@ -78,7 +78,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-21T00:08:52Z",
+  "checked_at": "2026-12-22T00:14:39Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -268,17 +268,17 @@
  "top_owners_90d": [
   {
    "keys": {
-    "EC": 16,
-    "RSA": 15
-   },
-   "owner": "Sectigo"
-  },
-  {
-   "keys": {
     "EC": 18,
     "RSA": 9
    },
    "owner": "Amazon Trust Services"
+  },
+  {
+   "keys": {
+    "EC": 13,
+    "RSA": 10
+   },
+   "owner": "Sectigo"
   },
   {
    "keys": {
@@ -325,17 +325,17 @@
  "total": 10484,
  "window": {
   "baseline": {
-   "EC": 77,
-   "RSA": 106
+   "EC": 79,
+   "RSA": 96
   },
   "baseline_days": 90,
-  "baseline_ec_pct": 42.1,
+  "baseline_ec_pct": 45.1,
   "days": 7,
   "new": {
-   "EC": 8,
-   "RSA": 9
+   "EC": 6,
+   "RSA": 7
   },
-  "new_ec_pct": 47.1,
+  "new_ec_pct": 46.2,
   "owner_switches": [],
   "share_shifts": []
  },
