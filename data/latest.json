@@ -1,17 +1,17 @@
 {
  "active_by_key": {
-  "EC": 1301,
+  "EC": 1304,
   "RSA": 3155
  },
- "added_last_run": 0,
- "added_since_last_run": 0,
+ "added_last_run": 3,
+ "added_since_last_run": 3,
  "by_key": {
-  "EC": 1835,
+  "EC": 1838,
   "RSA": 8634
  },
  "by_key_detail": {
   "EC-P256": 661,
-  "EC-P384": 1147,
+  "EC-P384": 1150,
   "EC-P521": 27,
   "RSA-1024": 82,
   "RSA-2045": 2,
@@ -24,7 +24,7 @@
  "by_sig": {
   "RSA-PSS": 7,
   "ecdsa-SHA256": 151,
-  "ecdsa-SHA384": 1415,
+  "ecdsa-SHA384": 1418,
   "ecdsa-SHA512": 35,
   "md2RSA": 11,
   "md5RSA": 40,
@@ -34,15 +34,58 @@
   "sha512RSA": 310
  },
  "by_sig_family": {
-  "ECDSA": 1601,
+  "ECDSA": 1604,
   "RSA": 8868
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-22T00:14:39Z",
+ "checked_at": "2026-12-22T17:49:12Z",
  "date": "2026-12-22",
  "exotic": {},
- "intermediates": 9533,
- "leaf": null,
+ "intermediates": 9536,
+ "leaf": {
+  "key": {
+   "EC": 1799,
+   "RSA": 1201
+  },
+  "n": 3000,
+  "orgs": {
+   "Amazon": {
+    "EC": 70,
+    "RSA": 107
+   },
+   "DigiCert Inc": {
+    "EC": 1,
+    "RSA": 21
+   },
+   "GoDaddy.com": {
+    "RSA": 21
+   },
+   "Google Trust Services": {
+    "EC": 414,
+    "RSA": 107
+   },
+   "Let's Encrypt": {
+    "EC": 1009,
+    "RSA": 904
+   },
+   "SSL Corporation": {
+    "EC": 65,
+    "RSA": 2
+   },
+   "Sectigo Limited": {
+    "EC": 51,
+    "RSA": 17
+   },
+   "ZeroSSL GmbH": {
+    "EC": 188,
+    "RSA": 12
+   }
+  },
+  "sig": {
+   "ECDSA": 1790,
+   "RSA": 1210
+  }
+ },
  "post_quantum": 0,
  "recent_alerts": [],
  "removed_last_run": 0,
@@ -51,7 +94,7 @@
  "source": {
   "ccadb_ok": true,
   "crtsh_cached": false,
-  "crtsh_ok": false,
+  "crtsh_ok": true,
   "fail_count": 0,
   "last_ok": "2026-12-22",
   "no_pem": 15
@@ -78,7 +121,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-22T00:14:39Z",
+  "checked_at": "2026-12-22T17:49:12Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -289,7 +332,7 @@
   },
   {
    "keys": {
-    "EC": 8,
+    "EC": 11,
     "RSA": 7
    },
    "owner": "DigiCert"
@@ -322,7 +365,7 @@
    "owner": "NAVER Cloud Trust Services"
   }
  ],
- "total": 10484,
+ "total": 10487,
  "window": {
   "baseline": {
    "EC": 79,
@@ -332,11 +375,18 @@
   "baseline_ec_pct": 45.1,
   "days": 7,
   "new": {
-   "EC": 6,
+   "EC": 9,
    "RSA": 7
   },
-  "new_ec_pct": 46.2,
-  "owner_switches": [],
+  "new_ec_pct": 56.2,
+  "owner_switches": [
+   {
+    "from": "RSA",
+    "n": 4,
+    "owner": "DigiCert",
+    "to": "EC"
+   }
+  ],
   "share_shifts": []
  },
  "years": [
@@ -527,7 +577,7 @@
    "year": 2025
   },
   {
-   "EC": 264,
+   "EC": 267,
    "RSA": 399,
    "other": 0,
    "year": 2026
