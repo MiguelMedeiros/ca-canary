@@ -38,8 +38,8 @@
   "RSA": 8868
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-26T00:05:26Z",
- "date": "2026-12-26",
+ "checked_at": "2026-12-27T00:11:48Z",
+ "date": "2026-12-27",
  "exotic": {},
  "intermediates": 9536,
  "leaf": {
@@ -96,7 +96,7 @@
   "crtsh_cached": false,
   "crtsh_ok": true,
   "fail_count": 0,
-  "last_ok": "2026-12-26",
+  "last_ok": "2026-12-27",
   "no_pem": 15
  },
  "status": "quiet",
@@ -121,7 +121,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-26T00:05:26Z",
+  "checked_at": "2026-12-27T00:11:48Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -311,13 +311,6 @@
  "top_owners_90d": [
   {
    "keys": {
-    "EC": 18,
-    "RSA": 9
-   },
-   "owner": "Amazon Trust Services"
-  },
-  {
-   "keys": {
     "EC": 13,
     "RSA": 10
    },
@@ -363,6 +356,12 @@
     "RSA": 4
    },
    "owner": "NAVER Cloud Trust Services"
+  },
+  {
+   "keys": {
+    "RSA": 6
+   },
+   "owner": "Global Digital Cybersecurity Authority Co., Ltd. (Formerly Guang Dong Certificate Authority (GDCA))"
   }
  ],
  "total": 10487,
