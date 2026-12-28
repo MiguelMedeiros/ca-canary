@@ -1,17 +1,17 @@
 {
  "active_by_key": {
-  "EC": 1305,
+  "EC": 1306,
   "RSA": 3153
  },
  "added_last_run": 1,
- "added_since_last_run": 1,
+ "added_since_last_run": 2,
  "by_key": {
-  "EC": 1839,
+  "EC": 1840,
   "RSA": 8634
  },
  "by_key_detail": {
   "EC-P256": 661,
-  "EC-P384": 1151,
+  "EC-P384": 1152,
   "EC-P521": 27,
   "RSA-1024": 82,
   "RSA-2045": 2,
@@ -24,7 +24,7 @@
  "by_sig": {
   "RSA-PSS": 7,
   "ecdsa-SHA256": 151,
-  "ecdsa-SHA384": 1419,
+  "ecdsa-SHA384": 1420,
   "ecdsa-SHA512": 35,
   "md2RSA": 11,
   "md5RSA": 40,
@@ -34,15 +34,58 @@
   "sha512RSA": 310
  },
  "by_sig_family": {
-  "ECDSA": 1605,
+  "ECDSA": 1606,
   "RSA": 8868
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-28T05:33:02Z",
+ "checked_at": "2026-12-28T06:33:09Z",
  "date": "2026-12-28",
  "exotic": {},
- "intermediates": 9537,
- "leaf": null,
+ "intermediates": 9538,
+ "leaf": {
+  "key": {
+   "EC": 1724,
+   "RSA": 1276
+  },
+  "n": 3000,
+  "orgs": {
+   "Amazon": {
+    "EC": 127,
+    "RSA": 117
+   },
+   "Google Trust Services": {
+    "EC": 475,
+    "RSA": 174
+   },
+   "Let's Encrypt": {
+    "EC": 888,
+    "RSA": 791
+   },
+   "Microsoft Corporation": {
+    "RSA": 76
+   },
+   "SSL Corporation": {
+    "EC": 46,
+    "RSA": 2
+   },
+   "Sectigo Limited": {
+    "EC": 60,
+    "RSA": 36
+   },
+   "TrustAsia Technologies": {
+    "EC": 2,
+    "RSA": 28
+   },
+   "ZeroSSL GmbH": {
+    "EC": 115,
+    "RSA": 6
+   }
+  },
+  "sig": {
+   "ECDSA": 1721,
+   "RSA": 1279
+  }
+ },
  "post_quantum": 0,
  "recent_alerts": [],
  "removed_last_run": 0,
@@ -51,7 +94,7 @@
  "source": {
   "ccadb_ok": true,
   "crtsh_cached": false,
-  "crtsh_ok": false,
+  "crtsh_ok": true,
   "fail_count": 0,
   "last_ok": "2026-12-28",
   "no_pem": 15
@@ -78,7 +121,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-28T05:33:02Z",
+  "checked_at": "2026-12-28T06:33:09Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -321,7 +364,7 @@
    "owner": "Global Digital Cybersecurity Authority Co., Ltd. (Formerly Guang Dong Certificate Authority (GDCA))"
   }
  ],
- "total": 10488,
+ "total": 10489,
  "window": {
   "baseline": {
    "EC": 83,
@@ -331,7 +374,7 @@
   "baseline_ec_pct": 45.1,
   "days": 7,
   "new": {
-   "EC": 4
+   "EC": 5
   },
   "new_ec_pct": 100.0,
   "owner_switches": [
@@ -343,7 +386,7 @@
    },
    {
     "from": "RSA",
-    "n": 1,
+    "n": 2,
     "owner": "iTrusChina Co., Ltd.",
     "to": "EC"
    }
@@ -538,7 +581,7 @@
    "year": 2025
   },
   {
-   "EC": 268,
+   "EC": 269,
    "RSA": 399,
    "other": 0,
    "year": 2026
