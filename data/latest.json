@@ -1,10 +1,10 @@
 {
  "active_by_key": {
   "EC": 1304,
-  "RSA": 3154
+  "RSA": 3153
  },
- "added_last_run": 1,
- "added_since_last_run": 4,
+ "added_last_run": 0,
+ "added_since_last_run": 0,
  "by_key": {
   "EC": 1841,
   "RSA": 8635
@@ -38,8 +38,8 @@
   "RSA": 8869
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-28T10:03:12Z",
- "date": "2026-12-28",
+ "checked_at": "2026-12-29T00:08:55Z",
+ "date": "2026-12-29",
  "exotic": {},
  "intermediates": 9539,
  "leaf": {
@@ -96,7 +96,7 @@
   "crtsh_cached": false,
   "crtsh_ok": true,
   "fail_count": 0,
-  "last_ok": "2026-12-28",
+  "last_ok": "2026-12-29",
   "no_pem": 15
  },
  "status": "quiet",
@@ -121,7 +121,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-28T10:03:12Z",
+  "checked_at": "2026-12-29T00:08:55Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -368,23 +368,17 @@
  "window": {
   "baseline": {
    "EC": 83,
-   "RSA": 101
+   "RSA": 95
   },
   "baseline_days": 90,
-  "baseline_ec_pct": 45.1,
+  "baseline_ec_pct": 46.6,
   "days": 7,
   "new": {
-   "EC": 6,
+   "EC": 3,
    "RSA": 1
   },
-  "new_ec_pct": 85.7,
+  "new_ec_pct": 75.0,
   "owner_switches": [
-   {
-    "from": "RSA",
-    "n": 3,
-    "owner": "DigiCert",
-    "to": "EC"
-   },
    {
     "from": "RSA",
     "n": 3,
