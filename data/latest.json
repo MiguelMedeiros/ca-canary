@@ -3,8 +3,8 @@
   "EC": 1304,
   "RSA": 3153
  },
- "added_last_run": 2,
- "added_since_last_run": 4,
+ "added_last_run": 0,
+ "added_since_last_run": 0,
  "by_key": {
   "EC": 1845,
   "RSA": 8635
@@ -38,8 +38,8 @@
   "RSA": 8869
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-29T03:14:07Z",
- "date": "2026-12-29",
+ "checked_at": "2026-12-30T00:00:50Z",
+ "date": "2026-12-30",
  "exotic": {},
  "intermediates": 9543,
  "leaf": {
@@ -93,10 +93,10 @@
  "roots": 952,
  "source": {
   "ccadb_ok": true,
-  "crtsh_cached": true,
+  "crtsh_cached": false,
   "crtsh_ok": true,
   "fail_count": 0,
-  "last_ok": "2026-12-29",
+  "last_ok": "2026-12-30",
   "no_pem": 15
  },
  "status": "quiet",
@@ -121,7 +121,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-29T03:14:07Z",
+  "checked_at": "2026-12-30T00:00:50Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
