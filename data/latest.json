@@ -1,7 +1,7 @@
 {
  "active_by_key": {
   "EC": 1302,
-  "RSA": 3151
+  "RSA": 3150
  },
  "added_last_run": 0,
  "added_since_last_run": 0,
@@ -38,52 +38,50 @@
   "RSA": 8869
  },
  "cadence_minutes": 10,
- "checked_at": "2026-12-31T00:06:48Z",
- "date": "2026-12-31",
+ "checked_at": "2027-01-01T00:02:48Z",
+ "date": "2027-01-01",
  "exotic": {},
  "intermediates": 9543,
  "leaf": {
   "key": {
-   "EC": 1724,
-   "RSA": 1276
+   "EC": 1849,
+   "RSA": 1151
   },
   "n": 3000,
   "orgs": {
    "Amazon": {
-    "EC": 127,
-    "RSA": 117
+    "EC": 27,
+    "RSA": 35
+   },
+   "DigiCert Inc": {
+    "RSA": 14
+   },
+   "GoDaddy.com": {
+    "RSA": 13
    },
    "Google Trust Services": {
-    "EC": 475,
-    "RSA": 174
+    "EC": 383,
+    "RSA": 179
    },
    "Let's Encrypt": {
-    "EC": 888,
-    "RSA": 791
-   },
-   "Microsoft Corporation": {
-    "RSA": 76
+    "EC": 1172,
+    "RSA": 850
    },
    "SSL Corporation": {
-    "EC": 46,
-    "RSA": 2
+    "EC": 68
    },
    "Sectigo Limited": {
-    "EC": 60,
-    "RSA": 36
-   },
-   "TrustAsia Technologies": {
-    "EC": 2,
-    "RSA": 28
+    "EC": 83,
+    "RSA": 18
    },
    "ZeroSSL GmbH": {
-    "EC": 115,
-    "RSA": 6
+    "EC": 104,
+    "RSA": 26
    }
   },
   "sig": {
-   "ECDSA": 1721,
-   "RSA": 1279
+   "ECDSA": 1847,
+   "RSA": 1153
   }
  },
  "post_quantum": 0,
@@ -96,7 +94,7 @@
   "crtsh_cached": false,
   "crtsh_ok": true,
   "fail_count": 0,
-  "last_ok": "2026-12-31",
+  "last_ok": "2027-01-01",
   "no_pem": 15
  },
  "status": "quiet",
@@ -121,7 +119,7 @@
    "RSA": 6
   },
   "cert_pq": 0,
-  "checked_at": "2026-12-31T00:06:48Z",
+  "checked_at": "2027-01-01T00:02:48Z",
   "endpoints": [
    {
     "cert_key": "EC-P256",
@@ -181,9 +179,9 @@
    {
     "cert_key": "EC-P256",
     "cert_kf": "EC",
-    "cert_sig": "ecdsa-SHA256",
+    "cert_sig": "ecdsa-SHA384",
     "host": "api.openai.com",
-    "issuer": "Google Trust Services",
+    "issuer": "Let's Encrypt",
     "kex": "X25519MLKEM768",
     "kex_family": "PQ",
     "name": "OpenAI",
@@ -234,9 +232,9 @@
     "ok": true
    },
    {
-    "cert_key": "EC-P256",
+    "cert_key": "EC-P384",
     "cert_kf": "EC",
-    "cert_sig": "ecdsa-SHA256",
+    "cert_sig": "ecdsa-SHA384",
     "host": "signal.org",
     "issuer": "Google Trust Services",
     "kex": "X25519MLKEM768",
